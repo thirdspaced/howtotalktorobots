@@ -48,6 +48,9 @@ Open a pull request — that's it.
 ## Deploy notes
 
 - `public/CNAME` holds the custom domain for GitHub Pages.
+- `public/knitforge/index.html` is a copy of `index.html` from
+  [thirdspaced/knitforge](https://github.com/thirdspaced/knitforge), served at
+  `/knitforge/`. When the tool changes there, copy the new file over.
 - Old Wix slugs (`/prompts`, `/socraticai`, `/blog`) redirect via
   `astro.config.mjs`.
 - DNS cutover: point A records for the apex to GitHub Pages

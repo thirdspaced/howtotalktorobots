@@ -14,6 +14,9 @@
 - [LLM Style and Copy Guide, version 3](https://www.talktorobots.org/style-guide/): free writing rules you give to ChatGPT, Claude, or Gemini so AI drafts sound like a person wrote them. Core, business, tech, and education editions, downloadable as Markdown and open source on GitHub (https://github.com/thirdspaced/styleguideskill)
 - [Edu Builds: What Survived the Classroom](https://www.talktorobots.org/edubuilds/): three classroom AI builds, what the teacher changed before each worked, and the free setup guide, build card and prompt set from the Khan Lab School AI in Education Summit session
 
+## Tools
+- [KnitForge](https://www.talktorobots.org/library/knitforge-ugly-sweater-maker/): a free pixel ugly sweater maker that runs in the browser, with Fair Isle bands, motif stamps, lettering, a picture-to-stitches converter, and print, mockup, and stitch chart exports. Open source on GitHub (https://github.com/thirdspaced/knitforge)
+
 ## Blog
 - [Blog](https://www.talktorobots.org/blog/): articles, ideas, and stories about using AI as a thinking partner
 
