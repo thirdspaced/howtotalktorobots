@@ -1,0 +1,3221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KnitForge — Winter Knit &amp; Fair Isle Textile Drafting Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Editorial Print, Swiss Architectural & Authentic Sweater Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700&family=Cinzel:wght@700;900&family=Courier+Prime:wght@700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&family=Rye&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --snow-parchment: #F6F8FA;
+      --glacial-frost: #EBF0F5;
+      --glacial-deep: #DFE7F0;
+      --winter-surface: #FCFDFE;
+      --fjord-navy: #0F2942;
+      --cobalt-blue: #1D5B96;
+      --cobalt-dark: #154573;
+      --glacier-slate: #4A6580;
+      --ice-cyan: #7FAAC9;
+      --frost-silver: #C5D3E0;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0px !important;
+      box-shadow: none !important;
+    }
+
+    body {
+      font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--snow-parchment);
+      color: var(--fjord-navy);
+      margin: 0;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-masthead {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+
+    .font-spec {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial & Textile Rules (Zero repetitive 1px boxes) */
+    .rule-double {
+      border-bottom: 3px double var(--fjord-navy);
+    }
+
+    .rule-heavy-top {
+      border-top: 2px solid var(--fjord-navy);
+    }
+
+    .rule-stitch {
+      border-bottom: 1px dashed var(--glacier-slate);
+    }
+
+    .ledger-row {
+      border-bottom: 1px solid var(--frost-silver);
+    }
+
+    /* Scrollbars styled to glacial drafting table */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--glacial-frost); border-left: 1px solid var(--frost-silver); }
+    ::-webkit-scrollbar-thumb { background: var(--ice-cyan); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--cobalt-blue); }
+
+    /* Architectural Drafting Paper Grid */
+    .drafting-ground {
+      background-color: #EDF2F7;
+      background-image:
+        linear-gradient(to right, rgba(15, 41, 66, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 41, 66, 0.055) 1px, transparent 1px),
+        linear-gradient(to right, rgba(29, 91, 150, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(29, 91, 150, 0.09) 1px, transparent 1px);
+      background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+    }
+
+    /* Repeating Nordic Selbu & Fair Isle Knit Masthead Border */
+    .nordic-fair-isle-band {
+      height: 16px;
+      width: 100%;
+      background-color: var(--fjord-navy);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Crect width='48' height='16' fill='%230F2942'/%3E%3Cpath d='M0 1h48v1H0zM0 14h48v1H0z' fill='%237FAAC9'/%3E%3Cpath d='M11 3h2v2h-2zM9 5h6v2H9zM7 7h10v2H7zM9 9h6v2H9zM11 11h2v2h-2z' fill='%23FCFDFE'/%3E%3Cpath d='M11 7h2v2h-2z' fill='%231D5B96'/%3E%3Cpath d='M35 4h2v2h-2zM33 6h2v4h-2zM37 6h2v4h-2zM35 10h2v2h-2z' fill='%237FAAC9'/%3E%3Cpath d='M23 7h2v2h-2zM47 7h1v2h-1zM0 7h1v2H0z' fill='%23FCFDFE'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      border-top: 1px solid var(--fjord-navy);
+      border-bottom: 2px solid var(--fjord-navy);
+    }
+
+    /* Flush Ledger Tool & Tab Controls */
+    .tool-cell {
+      background-color: transparent;
+      color: var(--fjord-navy);
+      border-right: 1px solid var(--frost-silver);
+      border-bottom: 1px solid var(--frost-silver);
+    }
+    .tool-cell:hover {
+      background-color: var(--glacial-deep);
+    }
+    .tool-cell-active {
+      background-color: var(--cobalt-blue) !important;
+      color: var(--winter-surface) !important;
+    }
+
+    .nav-tab {
+      color: var(--glacier-slate);
+      border-bottom: 2px solid transparent;
+    }
+    .nav-tab:hover {
+      color: var(--fjord-navy);
+      background-color: var(--glacial-deep);
+    }
+    .nav-tab-active {
+      color: var(--fjord-navy) !important;
+      border-bottom: 2px solid var(--cobalt-blue) !important;
+      background-color: var(--snow-parchment) !important;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      accent-color: var(--cobalt-blue);
+      cursor: pointer;
+    }
+
+    input[type="text"], textarea, select {
+      background-color: var(--winter-surface);
+      border: 1px solid var(--fjord-navy);
+      color: var(--fjord-navy);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F6F8FA] text-[#0F2942]">
+
+  <!-- NORDIC FAIR ISLE WOVEN TOP BAND -->
+  <div class="nordic-fair-isle-band shrink-0"></div>
+
+  <!-- EDITORIAL MASTHEAD & WORKSPACE BAR -->
+  <header class="bg-[#F6F8FA] border-b-2 border-[#0F2942] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 z-30">
+    <!-- Left Masthead & Direct Task Statement -->
+    <div class="flex items-center gap-3.5">
+      <!-- Architectural Knit Loom Emblem -->
+      <div class="w-10 h-10 bg-[#0F2942] text-[#FCFDFE] flex items-center justify-center shrink-0">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square">
+          <path d="M5 4h14l3 4-2.5 2.5L18 9.5V20H6V9.5L4.5 10.5 2 8l3-4z"/>
+          <path d="M9 4l3 3 3-3"/>
+          <path d="M9 12l3 3 3-3M9 16l3 3 3-3" stroke="#7FAAC9"/>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-baseline gap-3">
+          <h1 class="font-masthead text-2xl sm:text-[26px] leading-none tracking-tight text-[#0F2942]">KnitForge</h1>
+          <span class="font-spec text-[10px] uppercase tracking-widest text-[#1D5B96] font-semibold">Scandinavian Pattern &amp; Print Studio</span>
+        </div>
+        <p class="text-xs text-[#4A6580] mt-0.5 hidden sm:block">Design custom knit-stitch sweaters and export 300 DPI print files for Canva or print-on-demand</p>
+      </div>
+    </div>
+
+    <!-- Center Dual View Mode Switcher -->
+    <div class="flex items-center border border-[#0F2942] bg-[#EBF0F5]">
+      <button id="modeSweaterBtn" onclick="setViewMode('sweater')" class="px-3.5 py-1.5 text-xs font-semibold flex items-center gap-2 bg-[#0F2942] text-[#FCFDFE] cursor-pointer">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+          <path d="M5 4h14l3 4-2.5 2.5L18 9.5V20H6V9.5L4.5 10.5 2 8l3-4z"/>
+        </svg>
+        <span>Sweater Mockup View</span>
+      </button>
+      <button id="modeFlatBtn" onclick="setViewMode('flat')" class="px-3.5 py-1.5 text-xs font-semibold flex items-center gap-2 text-[#0F2942] hover:bg-[#DFE7F0] border-l border-[#0F2942] cursor-pointer">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+          <rect x="3" y="4" width="18" height="16"/>
+          <path d="M3 9h18M8 4v16"/>
+        </svg>
+        <span>Print-Ready Flat (3600×2700)</span>
+      </button>
+    </div>
+
+    <!-- Right History, Starter Sweaters & Export -->
+    <div class="flex items-center gap-2">
+      <div class="flex border border-[#0F2942] bg-[#FCFDFE]">
+        <button onclick="undoAction()" title="Undo (Ctrl+Z)" class="px-2.5 py-1.5 hover:bg-[#EBF0F5] text-[#0F2942] text-xs font-medium flex items-center gap-1 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M4 8h11a5 5 0 0 1 0 10H9"/><path d="M8 4L4 8l4 4"/></svg>
+          <span class="hidden xl:inline">Undo</span>
+        </button>
+        <button onclick="redoAction()" title="Redo (Ctrl+Y)" class="px-2.5 py-1.5 hover:bg-[#EBF0F5] text-[#0F2942] border-l border-[#0F2942] text-xs font-medium flex items-center gap-1 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M20 8H9a5 5 0 0 0 0 10h6"/><path d="M16 4l4 4-4 4"/></svg>
+          <span class="hidden xl:inline">Redo</span>
+        </button>
+      </div>
+
+      <select id="templateSelect" onchange="loadPresetTemplate(this.value)" aria-label="Starter Pattern Book" class="text-xs font-medium px-2.5 py-1.5 outline-none cursor-pointer">
+        <option value="sysadmin">01 / 8-Bit Sysadmin Winter</option>
+        <option value="selbu">02 / Nordic Selbu Star Classic</option>
+        <option value="alpine">03 / Alpine Cabin &amp; Pines</option>
+        <option value="blank">04 / Blank Fjord Pullover</option>
+      </select>
+
+      <button onclick="openExportModal()" class="px-4 py-1.5 bg-[#1D5B96] hover:bg-[#154573] text-[#FCFDFE] border border-[#0F2942] font-semibold text-xs flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+        <span>Export Print</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN 3-COLUMN TEXTILE DRAFTING WORKSPACE -->
+  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- LEFT INSPECTOR: STITCH MATRIX, MOTIF STAMPS, LETTERING & IMAGE QUANTIZER -->
+    <aside class="w-full lg:w-[340px] bg-[#EBF0F5] border-b-2 lg:border-b-0 lg:border-r-2 border-[#0F2942] flex flex-col shrink-0 max-h-[46vh] lg:max-h-none overflow-hidden">
+      <!-- Flush Editorial Section Tabs -->
+      <div class="grid grid-cols-4 border-b border-[#0F2942] bg-[#DFE7F0] shrink-0">
+        <button onclick="switchLeftTab('knit')" id="tab-knit" class="nav-tab nav-tab-active py-2.5 px-1 text-[11px] uppercase tracking-wider flex flex-col items-center gap-1 border-r border-[#C5D3E0] cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M4 4h16v16H4z"/><path d="M4 10h16M4 16h16M10 4v16M16 4v16"/></svg>
+          <span>Matrix</span>
+        </button>
+        <button onclick="switchLeftTab('stamps')" id="tab-stamps" class="nav-tab py-2.5 px-1 text-[11px] uppercase tracking-wider flex flex-col items-center gap-1 border-r border-[#C5D3E0] cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+          <span>Stamps</span>
+        </button>
+        <button onclick="switchLeftTab('text')" id="tab-text" class="nav-tab py-2.5 px-1 text-[11px] uppercase tracking-wider flex flex-col items-center gap-1 border-r border-[#C5D3E0] cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M4 6h16M12 6v14M8 20h8"/></svg>
+          <span>Type</span>
+        </button>
+        <button onclick="switchLeftTab('upload')" id="tab-upload" class="nav-tab py-2.5 px-1 text-[11px] uppercase tracking-wider flex flex-col items-center gap-1 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><rect x="3" y="4" width="18" height="16"/><path d="M7 15l4-4 3 3 3-3 2 2"/><circle cx="8.5" cy="8.5" r="1.2"/></svg>
+          <span>Import</span>
+        </button>
+      </div>
+
+      <!-- Scrollable Flush Ledger Inspector -->
+      <div class="flex-1 overflow-y-auto divide-y divide-[#C5D3E0]">
+
+        <!-- SECTION 02 / STITCH MATRIX EDITOR -->
+        <div id="panel-knit">
+          <!-- Exposed Numbered Section Header -->
+          <div class="px-4 py-2.5 bg-[#F6F8FA] rule-double flex items-center justify-between">
+            <span class="font-spec text-[11px] font-semibold tracking-wider text-[#0F2942]">02 / STITCH MATRIX</span>
+            <span id="activeToolLabel" class="font-spec text-[11px] text-[#1D5B96] font-semibold">Single Stitch</span>
+          </div>
+
+          <!-- Flush 4x2 Architectural Tool Grid -->
+          <div class="grid grid-cols-4 bg-[#FCFDFE]">
+            <button onclick="setTool('select')" id="tool-select" class="tool-cell py-2.5 px-1 flex flex-col items-center gap-1 text-[10px] font-semibold uppercase tracking-wide cursor-pointer" title="Select and Drag Layers">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M5 4l13 8-6 1.5L9.5 20 5 4z"/></svg>
+              <span>Select</span>
+            </button>
+            <button onclick="setTool('pencil')" id="tool-pencil" class="tool-cell tool-cell-active py-2.5 px-1 flex flex-col items-center gap-1 text-[10px] font-semibold uppercase tracking-wide cursor-pointer" title="Single Stitch Pencil">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M16 3l5 5L8 21H3v-5L16 3z"/><path d="M13 6l5 5"/></svg>
+              <span>Pencil</span>
+            </button>
+            <button onclick="setTool('eraser')" id="tool-eraser" class="tool-cell py-2.5 px-1 flex flex-col items-center gap-1 text-[10px] font-semibold uppercase tracking-wide cursor-pointer" title="Unknit / Erase Stitches">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M20 20H8L3 15l9-9 8 8-4 6z"/><path d="M11 7l7 7"/></svg>
+              <span>Erase</span>
+            </button>
+            <button onclick="setTool('bucket')" id="tool-bucket" class="tool-cell py-2.5 px-1 flex flex-col items-center gap-1 text-[10px] font-semibold uppercase tracking-wide cursor-pointer" title="Flood Fill Yarn Region">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M12 3L4 11l7 7 8-8-7-7z"/><path d="M19 15v5"/></svg>
+              <span>Fill</span>
+            </button>
+            <button onclick="setTool('line')" id="tool-line" class="tool-cell py-2.5 px-1 flex flex-col items-center gap-1 text-[10px] font-semibold uppercase tracking-wide cursor-pointer" title="Straight Stitch Line">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><line x1="5" y1="19" x2="19" y2="5"/><rect x="3" y="17" width="4" height="4"/><rect x="17" y="3" width="4" height="4"/></svg>
+              <span>Line</span>
+            </button>
+            <button onclick="setTool('rect')" id="tool-rect" class="tool-cell py-2.5 px-1 flex flex-col items-center gap-1 text-[10px] font-semibold uppercase tracking-wide cursor-pointer" title="Stitch Frame Box">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><rect x="4" y="4" width="16" height="16"/></svg>
+              <span>Frame</span>
+            </button>
+            <button onclick="setTool('band')" id="tool-band" class="tool-cell py-2.5 px-1 flex flex-col items-center gap-1 text-[10px] font-semibold uppercase tracking-wide cursor-pointer" title="Full Horizontal Row Stripe">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M3 8h18M3 12h18M3 16h18"/></svg>
+              <span>Row</span>
+            </button>
+            <button onclick="setTool('eyedropper')" id="tool-eyedropper" class="tool-cell py-2.5 px-1 flex flex-col items-center gap-1 text-[10px] font-semibold uppercase tracking-wide cursor-pointer" title="Sample Yarn Color">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M14 4l6 6-10 10H4v-6L14 4z"/></svg>
+              <span>Sample</span>
+            </button>
+          </div>
+
+          <!-- Brush Size Spec Row -->
+          <div class="px-4 py-3 ledger-row flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#0F2942]">Stitch Brush</span>
+            <div class="flex border border-[#0F2942] bg-[#FCFDFE]">
+              <button onclick="setBrushSize(1)" id="brush-1" class="brush-btn px-2.5 py-1 font-spec text-[11px] font-semibold bg-[#0F2942] text-[#FCFDFE] cursor-pointer">1×1</button>
+              <button onclick="setBrushSize(2)" id="brush-2" class="brush-btn px-2.5 py-1 font-spec text-[11px] font-semibold text-[#0F2942] border-l border-[#0F2942] cursor-pointer">2×2</button>
+              <button onclick="setBrushSize(3)" id="brush-3" class="brush-btn px-2.5 py-1 font-spec text-[11px] font-semibold text-[#0F2942] border-l border-[#0F2942] cursor-pointer">3×3</button>
+            </div>
+          </div>
+
+          <!-- Symmetry & Fair Isle Horizontal Repeat -->
+          <div class="px-4 py-3 ledger-row space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="symmetrySelect" class="text-xs font-semibold uppercase tracking-wider text-[#0F2942]">Symmetry &amp; Repeat</label>
+              <span class="font-spec text-[10px] text-[#4A6580]">LOOM MODE</span>
+            </div>
+            <select id="symmetrySelect" onchange="state.symmetry = this.value" class="w-full text-xs p-2 outline-none cursor-pointer">
+              <option value="none">None (Single Stitch)</option>
+              <option value="horizontal">Horizontal Mirror (Left / Right)</option>
+              <option value="vertical">Vertical Mirror (Top / Bottom)</option>
+              <option value="quad">4-Way Kaleidoscope</option>
+              <option value="tile8" selected>Fair Isle Repeat (Every 8 Stitches)</option>
+              <option value="tile12">Fair Isle Repeat (Every 12 Stitches)</option>
+              <option value="tile16">Fair Isle Repeat (Every 16 Stitches)</option>
+            </select>
+            <p class="text-[11px] text-[#4A6580] leading-snug">
+              Horizontal repeat tiles every stitch across the chest and mirrors onto both sleeves.
+            </p>
+          </div>
+
+          <!-- Fair Isle Band Stamper -->
+          <div class="px-4 py-3 ledger-row space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#0F2942]">Fair Isle Band Stamper</span>
+              <span class="font-spec text-[10px] text-[#1D5B96]">1-CLICK ROW</span>
+            </div>
+            <p class="text-[11px] text-[#4A6580]">Select a classic Nordic band, then click any row on the sweater to stamp it across:</p>
+            <div class="grid grid-cols-2 gap-1.5 pt-1" id="borderStampsList"></div>
+          </div>
+
+          <!-- Stitch Grid Gauge & Reset -->
+          <div class="px-4 py-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#0F2942]">Knit Matrix Gauge</span>
+              <span id="gridSizeBadge" class="font-spec text-xs font-semibold text-[#1D5B96]">64 × 48</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="resizeKnitGrid(64, 48)" class="py-1.5 px-2 bg-[#FCFDFE] hover:bg-[#DFE7F0] text-xs font-medium border border-[#0F2942] cursor-pointer">Standard 64×48</button>
+              <button onclick="resizeKnitGrid(80, 60)" class="py-1.5 px-2 bg-[#FCFDFE] hover:bg-[#DFE7F0] text-xs font-medium border border-[#0F2942] cursor-pointer">Fine 80×60</button>
+              <button onclick="resizeKnitGrid(96, 72)" class="py-1.5 px-2 bg-[#FCFDFE] hover:bg-[#DFE7F0] text-xs font-medium border border-[#0F2942] cursor-pointer">Dense 96×72</button>
+              <button onclick="clearKnitGrid()" class="py-1.5 px-2 bg-[#0F2942] hover:bg-[#1D5B96] text-[#FCFDFE] text-xs font-medium border border-[#0F2942] cursor-pointer">Clear Matrix</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 03A / CATEGORIZED PIXEL STAMPS LIBRARY -->
+        <div id="panel-stamps" class="hidden">
+          <div class="px-4 py-2.5 bg-[#F6F8FA] rule-double flex items-center justify-between">
+            <span class="font-spec text-[11px] font-semibold tracking-wider text-[#0F2942]">03 / KNIT STAMPS</span>
+            <span class="font-spec text-[10px] text-[#1D5B96]">24 MOTIFS</span>
+          </div>
+
+          <!-- Placement Mode Selector -->
+          <div class="px-4 py-2.5 ledger-row space-y-1.5 bg-[#F6F8FA]">
+            <label for="stampTargetMode" class="text-[11px] font-semibold uppercase tracking-wider text-[#0F2942] block">Placement Mode</label>
+            <select id="stampTargetMode" class="w-full text-xs p-1.5 outline-none cursor-pointer">
+              <option value="grid">Stamp Into Stitch Grid (Live Ghost Preview)</option>
+              <option value="layer">Drop as Draggable / Resizable Patch Layer</option>
+            </select>
+          </div>
+
+          <!-- Sub-category Tabs: Winter & Nordic | Classic Tech | Nerdy & Retro -->
+          <div class="grid grid-cols-3 border-b border-[#0F2942] bg-[#DFE7F0] text-[10px] font-bold uppercase tracking-wider">
+            <button onclick="switchStampCategory('winter')" id="stampCat-winter" class="py-2 px-1 bg-[#0F2942] text-[#FCFDFE] cursor-pointer">Winter &amp; Nordic</button>
+            <button onclick="switchStampCategory('tech')" id="stampCat-tech" class="py-2 px-1 text-[#0F2942] hover:bg-[#C5D3E0] border-l border-[#0F2942] cursor-pointer">Classic Tech</button>
+            <button onclick="switchStampCategory('nerdy')" id="stampCat-nerdy" class="py-2 px-1 text-[#0F2942] hover:bg-[#C5D3E0] border-l border-[#0F2942] cursor-pointer">Nerdy &amp; Retro</button>
+          </div>
+
+          <div class="p-3.5">
+            <div id="stampsGrid-winter" class="grid grid-cols-2 gap-2"></div>
+            <div id="stampsGrid-tech" class="hidden grid grid-cols-2 gap-2"></div>
+            <div id="stampsGrid-nerdy" class="hidden grid grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- SECTION 03B / CUSTOM SWEATER LETTERING -->
+        <div id="panel-text" class="hidden">
+          <div class="px-4 py-2.5 bg-[#F6F8FA] rule-double flex items-center justify-between">
+            <span class="font-spec text-[11px] font-semibold tracking-wider text-[#0F2942]">03 / KNIT LETTERING</span>
+            <span class="font-spec text-[10px] text-[#4A6580]">7 TYPEFACES</span>
+          </div>
+
+          <div class="px-4 py-3 ledger-row space-y-3">
+            <div>
+              <label for="textInput" class="text-[11px] font-semibold uppercase tracking-wider text-[#0F2942] block mb-1">Sweater Slogan</label>
+              <textarea id="textInput" rows="2" placeholder="Enter sweater text..." class="w-full p-2 text-xs outline-none">WINTER SOLSTICE 2026</textarea>
+            </div>
+
+            <div>
+              <label for="fontFamilySelect" class="text-[11px] font-semibold uppercase tracking-wider text-[#0F2942] block mb-1">Typeface Style</label>
+              <select id="fontFamilySelect" class="w-full p-2 text-xs outline-none cursor-pointer">
+                <option value="'Press Start 2P', monospace">8-Bit Arcade Stitch (Press Start 2P)</option>
+                <option value="'Silkscreen', monospace">Crisp Fair Isle Block (Silkscreen)</option>
+                <option value="'VT323', monospace">Retro Terminal Tall (VT323)</option>
+                <option value="'Cinzel', serif">Nordic Engraved Serif (Cinzel)</option>
+                <option value="'Alfa Slab One', serif">Collegiate Heavy Block (Alfa Slab)</option>
+                <option value="'Rye', serif">Vintage Woodcut Print (Rye)</option>
+                <option value="'Courier Prime', monospace">Technical Typewriter (Courier Prime)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="textColorInput" class="text-[10px] font-semibold uppercase tracking-wider text-[#4A6580] block mb-1">Yarn Color</label>
+                <div class="flex items-center gap-2 bg-[#FCFDFE] p-1.5 border border-[#0F2942]">
+                  <input type="color" id="textColorInput" value="#FCFDFE" oninput="document.getElementById('textColorHex').textContent = this.value.toUpperCase()" class="w-5 h-5 cursor-pointer bg-transparent border-0">
+                  <span id="textColorHex" class="font-spec text-[11px]">#FCFDFE</span>
+                </div>
+              </div>
+              <div>
+                <label for="textOutlineInput" class="text-[10px] font-semibold uppercase tracking-wider text-[#4A6580] block mb-1">Stitch Border</label>
+                <div class="flex items-center justify-between bg-[#FCFDFE] p-1.5 border border-[#0F2942]">
+                  <input type="color" id="textOutlineInput" value="#0F2942" class="w-5 h-5 cursor-pointer bg-transparent border-0">
+                  <input type="checkbox" id="textOutlineCheck" checked aria-label="Enable Outline" class="accent-[#1D5B96] w-4 h-4 cursor-pointer">
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <label class="flex items-center gap-2 text-xs font-medium text-[#0F2942] cursor-pointer">
+                <input type="checkbox" id="textBannerCheck" class="accent-[#1D5B96] w-4 h-4">
+                <span>Knitted Contrast Backing Bar</span>
+              </label>
+              <input type="color" id="textBannerColor" value="#1D5B96" title="Backing Bar Yarn Color" class="w-6 h-6 cursor-pointer bg-transparent border border-[#0F2942]">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] font-medium text-[#0F2942] mb-1">
+                <span>Arch / Banner Curve</span>
+                <span id="textCurveVal" class="font-spec">0%</span>
+              </div>
+              <input type="range" id="textCurveSlider" min="-45" max="45" value="0" oninput="document.getElementById('textCurveVal').textContent = this.value + '%'" class="w-full">
+            </div>
+
+            <button onclick="addTextLayer()" class="w-full py-2 px-3 bg-[#1D5B96] hover:bg-[#154573] text-[#FCFDFE] border border-[#0F2942] font-semibold text-xs uppercase tracking-wider cursor-pointer">
+              + Place Lettering Layer
+            </button>
+          </div>
+
+          <div class="px-4 py-3 space-y-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4A6580] block">Quick Winter &amp; Tech Slogans</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="quickAddSlogan('404: WARMTH NOT FOUND')" class="text-[11px] bg-[#FCFDFE] hover:bg-[#DFE7F0] px-2 py-1 border border-[#0F2942] cursor-pointer">404: Warmth</button>
+              <button onclick="quickAddSlogan('ALL I WANT IS MORE RAM')" class="text-[11px] bg-[#FCFDFE] hover:bg-[#DFE7F0] px-2 py-1 border border-[#0F2942] cursor-pointer">More RAM</button>
+              <button onclick="quickAddSlogan('LET IT SNOW.SH')" class="text-[11px] bg-[#FCFDFE] hover:bg-[#DFE7F0] px-2 py-1 border border-[#0F2942] cursor-pointer">LET IT SNOW.SH</button>
+              <button onclick="quickAddSlogan('ROLL FOR INITIATIVE')" class="text-[11px] bg-[#FCFDFE] hover:bg-[#DFE7F0] px-2 py-1 border border-[#0F2942] cursor-pointer">Roll Initiative</button>
+              <button onclick="quickAddSlogan('NORDIC WINTER CLUB')" class="text-[11px] bg-[#FCFDFE] hover:bg-[#DFE7F0] px-2 py-1 border border-[#0F2942] cursor-pointer">Nordic Club</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 03C / IMPORT GRAPHICS & IMAGE-TO-KNIT QUANTIZER -->
+        <div id="panel-upload" class="hidden">
+          <div class="px-4 py-2.5 bg-[#F6F8FA] rule-double flex items-center justify-between">
+            <span class="font-spec text-[11px] font-semibold tracking-wider text-[#0F2942]">03 / IMAGE IMPORT</span>
+            <span class="font-spec text-[10px] text-[#4A6580]">CLIENT-SIDE</span>
+          </div>
+
+          <!-- 1. Floating Centerpiece Patch Upload -->
+          <div class="px-4 py-3 ledger-row space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#0F2942]">A. Floating Center Graphic Layer</h4>
+            <p class="text-[11px] text-[#4A6580] leading-relaxed">Upload transparent PNGs, logos, or illustrations to drag, resize, and blend into the sweater knit weave.</p>
+            <label class="block w-full py-2.5 px-3 bg-[#FCFDFE] hover:bg-[#DFE7F0] border border-dashed border-[#0F2942] text-center cursor-pointer">
+              <span class="text-xs font-semibold text-[#1D5B96]">Select PNG / JPG / SVG Graphic</span>
+              <input type="file" id="layerImageInput" accept="image/*" onchange="handleLayerImageUpload(event)" class="hidden">
+            </label>
+          </div>
+
+          <!-- 2. Image-to-Knit Stitch Converter -->
+          <div class="px-4 py-3 space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#0F2942]">B. Image-to-Knit Matrix Converter</h4>
+            <p class="text-[11px] text-[#4A6580] leading-relaxed">Quantize any photo or emblem into winter yarn stitches using optional Floyd-Steinberg dithering.</p>
+
+            <label class="block w-full py-2 px-3 bg-[#0F2942] hover:bg-[#1D5B96] text-[#FCFDFE] border border-[#0F2942] text-center cursor-pointer">
+              <span class="text-xs font-semibold uppercase tracking-wider">Load Photo to Convert</span>
+              <input type="file" id="pixelateImageInput" accept="image/*" onchange="handlePixelateImageSelect(event)" class="hidden">
+            </label>
+
+            <!-- Step-by-Step Processing Indicator -->
+            <div id="quantizeStatusBox" class="hidden p-2.5 bg-[#FCFDFE] border border-[#0F2942] space-y-1.5">
+              <div class="flex justify-between font-spec text-[10px] font-semibold text-[#0F2942]">
+                <span id="quantizeStepText">Sampling image pixels...</span>
+                <span id="quantizePct">0%</span>
+              </div>
+              <div class="w-full h-2 bg-[#EBF0F5] border border-[#0F2942]">
+                <div id="quantizeBar" class="h-full bg-[#1D5B96] w-0"></div>
+              </div>
+            </div>
+
+            <div id="pixelateControls" class="hidden space-y-2.5 pt-2 border-t border-[#C5D3E0]">
+              <div>
+                <div class="flex justify-between text-[11px] text-[#0F2942]">
+                  <span>Target Stitch Width</span>
+                  <span id="pixWidthVal" class="font-spec font-semibold">44 st</span>
+                </div>
+                <input type="range" id="pixWidthSlider" min="16" max="64" value="44" oninput="document.getElementById('pixWidthVal').textContent = this.value + ' st'; schedulePixelatePreview()" class="w-full">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[11px] text-[#0F2942]">
+                  <span>Yarn Palette Depth</span>
+                  <span id="pixColorsVal" class="font-spec font-semibold">6 colors</span>
+                </div>
+                <input type="range" id="pixColorsSlider" min="2" max="11" value="6" oninput="document.getElementById('pixColorsVal').textContent = this.value + ' colors'; schedulePixelatePreview()" class="w-full">
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-[#0F2942]">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" id="pixDitherCheck" checked onchange="schedulePixelatePreview()" class="accent-[#1D5B96]">
+                  <span>Floyd-Steinberg Dither</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" id="pixRemoveBgCheck" checked onchange="schedulePixelatePreview()" class="accent-[#1D5B96]">
+                  <span>Strip White BG</span>
+                </label>
+              </div>
+
+              <div class="flex justify-center bg-[#FCFDFE] p-2 border border-[#0F2942]">
+                <canvas id="pixelatePreviewCanvas" width="160" height="120" class="max-h-28"></canvas>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="applyPixelatedToLayer()" class="py-2 px-2 bg-[#FCFDFE] hover:bg-[#DFE7F0] text-[#0F2942] border border-[#0F2942] font-semibold text-[11px] cursor-pointer">Add as Knit Patch</button>
+                <button onclick="applyPixelatedToGrid()" class="py-2 px-2 bg-[#1D5B96] hover:bg-[#154573] text-[#FCFDFE] border border-[#0F2942] font-semibold text-[11px] cursor-pointer">Weave Into Grid</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- CENTER INTERACTIVE DRAFTING CANVAS VIEWPORT -->
+    <main class="flex-1 flex flex-col bg-[#F6F8FA] relative overflow-hidden min-h-[54vh]">
+      <!-- Top Drafting Table Coordinate & Zoom Bar -->
+      <div class="stage-bar min-h-[42px] bg-[#EBF0F5] border-b border-[#0F2942] px-3 sm:px-4 py-1 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+        <div class="flex items-center gap-3 sm:gap-4">
+          <label class="flex items-center gap-1.5 cursor-pointer text-[#0F2942] font-medium">
+            <input type="checkbox" id="showGridLinesCheck" checked onchange="state.showGrid = this.checked; render()" class="accent-[#1D5B96]">
+            <span>Stitch Grid</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer text-[#0F2942] font-medium">
+            <input type="checkbox" id="showGuidesCheck" checked onchange="state.showGuides = this.checked; render()" class="accent-[#1D5B96]">
+            <span>Print Bleed Guides</span>
+          </label>
+          <button id="cancelStampBtn" onclick="cancelStampMode()" class="hidden px-2 py-0.5 bg-[#0F2942] text-[#FCFDFE] font-spec text-[10px] cursor-pointer">
+            Cancel Stamp [ESC]
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span id="cursorCoords" class="font-spec text-[11px] text-[#4A6580] hidden xl:inline">STITCH: --, --</span>
+          <div class="flex items-center border border-[#0F2942] bg-[#FCFDFE]">
+            <button onclick="adjustZoom(-0.15)" title="Zoom Out" class="px-2 py-0.5 hover:bg-[#DFE7F0] text-[#0F2942] font-spec font-bold cursor-pointer">-</button>
+            <button id="zoomFitBtn" onclick="setZoomFit()" title="Fit Sweater to Stage" class="px-2.5 py-0.5 bg-[#0F2942] text-[#FCFDFE] font-spec text-[11px] font-semibold border-x border-[#0F2942] cursor-pointer">FIT (100%)</button>
+            <button onclick="adjustZoom(0.15)" title="Zoom In" class="px-2 py-0.5 hover:bg-[#DFE7F0] text-[#0F2942] font-spec font-bold cursor-pointer">+</button>
+          </div>
+          <input type="range" id="zoomRangeSlider" min="75" max="200" value="100" oninput="setZoomPercent(this.value)" aria-label="Workspace Zoom" class="w-20 sm:w-24 hidden sm:block">
+        </div>
+      </div>
+
+      <!-- Canvas Drafting Ground -->
+      <div id="canvasViewport" class="stage-canvas-wrap flex-1 flex items-center justify-center p-2 sm:p-3 overflow-auto drafting-ground relative">
+        <canvas id="studioCanvas" class="border border-[#0F2942] cursor-crosshair shrink-0"></canvas>
+
+        <!-- Clean Architectural Status Strip -->
+        <div id="toastMsg" class="pointer-events-none opacity-0 transition-opacity duration-150 fixed bottom-10 left-1/2 -translate-x-1/2 bg-[#0F2942] text-[#FCFDFE] font-spec text-xs px-4 py-2 border border-[#7FAAC9] z-50 flex items-center gap-2.5">
+          <span class="w-2 h-2 bg-[#7FAAC9] inline-block"></span>
+          <span id="toastText">Pattern updated</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT INSPECTOR: 01 / SWEATER & YARN + LAYER STACK -->
+    <aside class="w-full lg:w-[330px] bg-[#EBF0F5] border-t-2 lg:border-t-0 lg:border-l-2 border-[#0F2942] flex flex-col shrink-0 max-h-[44vh] lg:max-h-none overflow-y-auto divide-y divide-[#C5D3E0]">
+      <!-- Exposed Numbered Section Header -->
+      <div class="px-4 py-2.5 bg-[#F6F8FA] rule-double flex items-center justify-between">
+        <span class="font-spec text-[11px] font-semibold tracking-wider text-[#0F2942]">01 / SWEATER &amp; YARN</span>
+        <span id="activeColorHex" class="font-spec text-[11px] font-semibold text-[#1D5B96]">#FCFDFE</span>
+      </div>
+
+      <!-- Nordic Winter Yarn Swatch Ledger -->
+      <div class="px-4 py-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#0F2942]">Active Yarn Swatch</span>
+          <label class="flex items-center gap-1.5 text-[11px] text-[#4A6580] cursor-pointer">
+            <span>Custom</span>
+            <input type="color" id="customYarnColor" value="#FCFDFE" onchange="setActiveColor(this.value)" class="w-5 h-5 cursor-pointer bg-transparent border border-[#0F2942]">
+          </label>
+        </div>
+        <div id="yarnPaletteGrid" class="grid grid-cols-5 gap-1.5"></div>
+      </div>
+
+      <!-- Garment Base Wool & Ribbing Trim -->
+      <div class="px-4 py-3 space-y-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#0F2942] block">Garment Base &amp; Ribbing</span>
+
+        <!-- Quick Winter Wool Base Combinations -->
+        <div class="grid grid-cols-3 gap-1 text-[11px]">
+          <button onclick="setGarmentColors('#0F2942', '#1D5B96')" class="py-1 px-1.5 bg-[#FCFDFE] hover:bg-[#DFE7F0] border border-[#0F2942] font-medium cursor-pointer">Fjord Navy</button>
+          <button onclick="setGarmentColors('#1D5B96', '#0F2942')" class="py-1 px-1.5 bg-[#FCFDFE] hover:bg-[#DFE7F0] border border-[#0F2942] font-medium cursor-pointer">Cobalt Blue</button>
+          <button onclick="setGarmentColors('#F6F8FA', '#0F2942')" class="py-1 px-1.5 bg-[#FCFDFE] hover:bg-[#DFE7F0] border border-[#0F2942] font-medium cursor-pointer">Snow Cream</button>
+          <button onclick="setGarmentColors('#4A6580', '#0F2942')" class="py-1 px-1.5 bg-[#FCFDFE] hover:bg-[#DFE7F0] border border-[#0F2942] font-medium cursor-pointer">Glacier Grey</button>
+          <button onclick="setGarmentColors('#1B3B2B', '#0F2942')" class="py-1 px-1.5 bg-[#FCFDFE] hover:bg-[#DFE7F0] border border-[#0F2942] font-medium cursor-pointer">Pine Spruce</button>
+          <button onclick="setGarmentColors('#8B2635', '#0F2942')" class="py-1 px-1.5 bg-[#FCFDFE] hover:bg-[#DFE7F0] border border-[#0F2942] font-medium cursor-pointer">Nordic Berry</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div class="flex items-center justify-between bg-[#FCFDFE] px-2 py-1.5 border border-[#0F2942]">
+            <span class="text-[11px] font-medium text-[#0F2942]">Body Wool</span>
+            <input type="color" id="sweaterBodyColor" value="#0F2942" onchange="state.bodyColor = this.value; render()" class="w-5 h-5 cursor-pointer bg-transparent border-0">
+          </div>
+          <div class="flex items-center justify-between bg-[#FCFDFE] px-2 py-1.5 border border-[#0F2942]">
+            <span class="text-[11px] font-medium text-[#0F2942]">Rib Trim</span>
+            <input type="color" id="sweaterTrimColor" value="#1D5B96" onchange="state.trimColor = this.value; render()" class="w-5 h-5 cursor-pointer bg-transparent border-0">
+          </div>
+        </div>
+
+        <!-- V-Stitch Knit Weave Relief -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0F2942]">V-Stitch Knit Weave</span>
+            <span id="knitTextureBadge" class="font-spec text-[10px] text-[#1D5B96] font-semibold">CHUNKY V</span>
+          </div>
+          <div class="grid grid-cols-3 border border-[#0F2942] bg-[#FCFDFE]">
+            <button onclick="setKnitTexture('off')" id="tex-off" class="tex-btn py-1 text-[11px] text-[#0F2942] cursor-pointer">Flat Ink</button>
+            <button onclick="setKnitTexture('subtle')" id="tex-subtle" class="tex-btn py-1 text-[11px] text-[#0F2942] border-x border-[#0F2942] cursor-pointer">Fine Knit</button>
+            <button onclick="setKnitTexture('chunky')" id="tex-chunky" class="tex-btn py-1 text-[11px] bg-[#0F2942] text-[#FCFDFE] font-semibold cursor-pointer">Chunky V</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Layers & Patches Stack -->
+      <div class="flex-1 flex flex-col min-h-[180px] px-4 py-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#0F2942]">Floating Layers &amp; Type</span>
+          <span id="layerCountBadge" class="font-spec text-[11px] bg-[#0F2942] text-[#FCFDFE] px-2 py-0.5 font-semibold">0</span>
+        </div>
+
+        <!-- Selected Layer Properties -->
+        <div id="selectedLayerControls" class="hidden p-2.5 bg-[#FCFDFE] border border-[#0F2942] space-y-2">
+          <div class="flex items-center justify-between border-b border-[#C5D3E0] pb-1.5">
+            <span id="selectedLayerTitle" class="text-xs font-bold text-[#1D5B96] truncate max-w-[110px]">Layer</span>
+            <div class="flex items-center gap-1 font-spec">
+              <button onclick="moveSelectedLayer(1)" title="Bring Forward" class="px-1.5 py-0.5 bg-[#EBF0F5] hover:bg-[#DFE7F0] border border-[#0F2942] text-[10px] cursor-pointer">Up</button>
+              <button onclick="moveSelectedLayer(-1)" title="Send Backward" class="px-1.5 py-0.5 bg-[#EBF0F5] hover:bg-[#DFE7F0] border border-[#0F2942] text-[10px] cursor-pointer">Dn</button>
+              <button onclick="duplicateSelectedLayer()" title="Duplicate Layer" class="px-1.5 py-0.5 bg-[#EBF0F5] hover:bg-[#DFE7F0] border border-[#0F2942] text-[10px] cursor-pointer">Dup</button>
+              <button onclick="deleteSelectedLayer()" title="Delete Layer" class="px-1.5 py-0.5 bg-[#0F2942] text-[#FCFDFE] border border-[#0F2942] text-[10px] cursor-pointer">Del</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-[#0F2942]">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="layerKnitifyCheck" onchange="toggleLayerKnitify(this.checked)" class="accent-[#1D5B96]">
+              <span>Knit-Texture Overlay</span>
+            </label>
+            <div class="flex items-center gap-1">
+              <span>Rot:</span>
+              <input type="range" id="layerRotateSlider" min="-180" max="180" value="0" oninput="rotateSelectedLayer(this.value)" class="w-14">
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer Stack Ledger -->
+        <div id="layersList" class="flex-1 overflow-y-auto border-t border-[#C5D3E0]">
+          <p class="text-[11px] text-[#4A6580] py-6 text-center">No floating patches or lettering layers placed.</p>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- GROUNDED PRINTMAKER FOOTER -->
+  <footer class="bg-[#0F2942] text-[#EBF0F5] px-4 sm:px-6 py-2 text-[11px] flex flex-wrap items-center justify-between gap-2 shrink-0 border-t-2 border-[#0F2942]">
+    <div class="font-spec text-[11px] text-[#C5D3E0]">
+      <span>KNITFORGE STUDIO / 100% CLIENT-SIDE HTML5 CANVAS PROCESSING</span>
+    </div>
+    <div class="flex items-center gap-5">
+      <button onclick="openLegalModal('pod')" class="underline hover:text-[#7FAAC9] cursor-pointer">Canva &amp; Print-on-Demand Specs</button>
+      <button onclick="openLegalModal('terms')" class="underline hover:text-[#7FAAC9] cursor-pointer">Terms of Use</button>
+      <button onclick="openLegalModal('privacy')" class="underline hover:text-[#7FAAC9] cursor-pointer">Privacy Policy</button>
+    </div>
+  </footer>
+
+  <!-- 04 / EXPORT & PRINT-ON-DEMAND MODAL -->
+  <div id="exportModal" class="fixed inset-0 bg-[#0F2942]/75 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#F6F8FA] border-2 border-[#0F2942] max-w-2xl w-full p-5 sm:p-6 space-y-5 my-auto">
+      <div class="flex items-start justify-between rule-double pb-3">
+        <div>
+          <span class="font-spec text-[10px] uppercase tracking-widest text-[#1D5B96] font-semibold">04 / EXPORT &amp; PRODUCTION</span>
+          <h2 class="font-masthead text-2xl text-[#0F2942] mt-0.5">Export Print-Ready Textile Files &amp; Mockups</h2>
+        </div>
+        <button onclick="closeExportModal()" class="px-3 py-1 bg-[#EBF0F5] hover:bg-[#DFE7F0] border border-[#0F2942] font-spec text-xs font-semibold cursor-pointer">CLOSE [X]</button>
+      </div>
+
+      <!-- Export Rendering Progress Bar -->
+      <div id="exportProgressBox" class="hidden p-3 bg-[#FCFDFE] border border-[#0F2942] space-y-1.5">
+        <div class="flex justify-between font-spec text-xs font-semibold text-[#1D5B96]">
+          <span>Compiling 300 DPI print master...</span>
+          <span id="exportProgressText">Processing</span>
+        </div>
+        <div class="w-full h-2 bg-[#EBF0F5] border border-[#0F2942]">
+          <div id="exportProgressFill" class="h-full bg-[#1D5B96] w-1/2"></div>
+        </div>
+      </div>
+
+      <!-- Export Deliverables Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- 1. Print-Ready Flat PNG (3600x2700px) -->
+        <div class="p-4 bg-[#FCFDFE] border border-[#0F2942] flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-[#0F2942] uppercase">Print-Ready Flat PNG</span>
+              <span class="font-spec text-[10px] bg-[#0F2942] text-[#FCFDFE] px-1.5 py-0.5">3600×2700 PX</span>
+            </div>
+            <p class="text-xs text-[#4A6580] leading-relaxed">Full-bleed 300 DPI flat knit textile sheet without editor guides. Formatted directly for Printful, Printify, Gooten, or Canva.</p>
+          </div>
+          <div class="space-y-1.5">
+            <button onclick="exportHighResPrint(false)" class="w-full py-2 bg-[#1D5B96] hover:bg-[#154573] text-[#FCFDFE] border border-[#0F2942] font-semibold text-xs cursor-pointer">
+              Download Full-Bleed PNG
+            </button>
+            <button onclick="exportHighResPrint(true)" class="w-full py-1.5 bg-[#EBF0F5] hover:bg-[#DFE7F0] text-[#0F2942] border border-[#0F2942] font-semibold text-[11px] cursor-pointer">
+              Download Transparent Alpha PNG
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. High-Res Sweater Mockup PNG (2400x2400px) -->
+        <div class="p-4 bg-[#FCFDFE] border border-[#0F2942] flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-[#0F2942] uppercase">Sweater Mockup PNG</span>
+              <span class="font-spec text-[10px] bg-[#1D5B96] text-[#FCFDFE] px-1.5 py-0.5">2400×2400 PX</span>
+            </div>
+            <p class="text-xs text-[#4A6580] leading-relaxed">High-resolution pullover garment preview framed on snow parchment for storefront listings, social sharing, or Canva mockups.</p>
+          </div>
+          <button onclick="exportMockupPNG()" class="w-full py-2 bg-[#0F2942] hover:bg-[#1D5B96] text-[#FCFDFE] border border-[#0F2942] font-semibold text-xs cursor-pointer">
+            Download Sweater Mockup PNG
+          </button>
+        </div>
+
+        <!-- 3. Stitch Pattern Chart PNG -->
+        <div class="p-4 bg-[#FCFDFE] border border-[#0F2942] flex flex-col justify-between space-y-3">
+          <div>
+            <span class="text-xs font-bold text-[#0F2942] uppercase block mb-1">Stitch Pattern Chart PNG</span>
+            <p class="text-xs text-[#4A6580] leading-relaxed">Exports a numbered stitch grid chart with row and column ruler ticks for hand-knitting or pattern reference.</p>
+          </div>
+          <button onclick="exportPatternChartPNG()" class="w-full py-2 bg-[#EBF0F5] hover:bg-[#DFE7F0] text-[#0F2942] border border-[#0F2942] font-semibold text-xs cursor-pointer">
+            Download Stitch Chart PNG
+          </button>
+        </div>
+
+        <!-- 4. Save / Load Project JSON -->
+        <div class="p-4 bg-[#FCFDFE] border border-[#0F2942] flex flex-col justify-between space-y-3">
+          <div>
+            <span class="text-xs font-bold text-[#0F2942] uppercase block mb-1">Editable Project File (.JSON)</span>
+            <p class="text-xs text-[#4A6580] leading-relaxed">Save your stitch matrix and floating layers to your device to resume editing or share with collaborators.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="saveProjectJSON()" class="py-2 bg-[#EBF0F5] hover:bg-[#DFE7F0] text-[#0F2942] border border-[#0F2942] font-semibold text-xs cursor-pointer">Save JSON</button>
+            <label class="py-2 bg-[#EBF0F5] hover:bg-[#DFE7F0] text-[#0F2942] border border-[#0F2942] font-semibold text-xs text-center cursor-pointer">
+              Load JSON
+              <input type="file" accept=".json" onchange="loadProjectJSON(event)" class="hidden">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Canva & POD Import Specifications -->
+      <div class="bg-[#EBF0F5] border border-[#0F2942] p-4 space-y-2">
+        <span class="font-spec text-[11px] font-bold uppercase tracking-wider text-[#0F2942] block">Canva &amp; Print-on-Demand Import Specifications</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-[#0F2942] leading-relaxed">
+          <div class="bg-[#FCFDFE] p-3 border border-[#C5D3E0]">
+            <strong class="text-[#1D5B96] block mb-1">Printful / Printify / Gooten (All-Over-Print):</strong>
+            Export the <strong>Full-Bleed PNG (3600×2700 px)</strong>. Choose an <em>All-Over-Print Crewneck Sweatshirt</em>, upload the PNG onto the front, back, and sleeve panels, and order directly.
+          </div>
+          <div class="bg-[#FCFDFE] p-3 border border-[#C5D3E0]">
+            <strong class="text-[#0F2942] block mb-1">Canva Print &amp; DTG Apparel:</strong>
+            Export the <strong>Transparent Alpha PNG</strong> (or Full-Bleed PNG). In Canva, select <em>Sweatshirts</em> under Print Products, upload your PNG, center it on the chest print area, and checkout.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERMS OF USE, PRIVACY POLICY & POD GUIDE MODAL -->
+  <div id="legalModal" class="fixed inset-0 bg-[#0F2942]/75 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#F6F8FA] border-2 border-[#0F2942] max-w-xl w-full p-5 sm:p-6 space-y-4 my-auto">
+      <div class="flex items-center justify-between rule-double pb-2.5">
+        <h2 id="legalModalTitle" class="font-masthead text-2xl text-[#0F2942]">Terms of Use</h2>
+        <button onclick="closeLegalModal()" class="px-3 py-1 bg-[#EBF0F5] hover:bg-[#DFE7F0] border border-[#0F2942] font-spec text-xs font-semibold cursor-pointer">CLOSE [X]</button>
+      </div>
+      <div id="legalModalBody" class="text-xs text-[#0F2942] leading-relaxed space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+<script>
+/**
+ * KNITFORGE: WINTER KNIT & FAIR ISLE TEXTILE DRAFTING STUDIO
+ * 100% Static, Zero-Backend HTML5 Canvas Application for GitHub Pages
+ */
+
+// ============================================================================
+// 1. NORDIC WINTER YARN PALETTE & CATEGORIZED PIXEL STAMPS
+// ============================================================================
+const NORDIC_YARNS = [
+  { name: 'Fjord Navy', hex: '#0F2942' },
+  { name: 'Cobalt Blue', hex: '#1D5B96' },
+  { name: 'Glacier Blue', hex: '#4A89C4' },
+  { name: 'Ice Mist', hex: '#9EC5E5' },
+  { name: 'Snow White', hex: '#FCFDFE' },
+  { name: 'Charcoal Slate', hex: '#2E3B47' },
+  { name: 'Silver Grey', hex: '#A9B7C4' },
+  { name: 'Forest Spruce', hex: '#1B4332' },
+  { name: 'Cranberry Red', hex: '#9E2A2B' },
+  { name: 'Antique Gold', hex: '#B87D28' }
+];
+
+const PIXEL_STAMPS = {
+  winter: [
+    {
+      id: 'selbu', name: '8-Point Selbu Star',
+      colors: { W: '#FCFDFE', B: '#4A89C4' },
+      grid: [
+        '.....W.....',
+        '...W.W.W...',
+        '..WWBWBWW..',
+        '.WW.WBW.WW.',
+        '..BWWWWWB..',
+        'WWWWWBWWWWW',
+        '..BWWWWWB..',
+        '.WW.WBW.WW.',
+        '..WWBWBWW..',
+        '...W.W.W...',
+        '.....W.....'
+      ]
+    },
+    {
+      id: 'snowflake', name: 'Crystal Snowflake',
+      colors: { W: '#FCFDFE', I: '#9EC5E5' },
+      grid: [
+        '....W....',
+        '.W..W..W.',
+        '..WIWIW..',
+        '...WWW...',
+        'WWWWIWWWW',
+        '...WWW...',
+        '..WIWIW..',
+        '.W..W..W.',
+        '....W....'
+      ]
+    },
+    {
+      id: 'pine', name: 'Alpine Pine Tree',
+      colors: { G: '#1B4332', W: '#FCFDFE', B: '#5C3A21' },
+      grid: [
+        '....W....',
+        '...GGG...',
+        '..GWGGG..',
+        '...GGG...',
+        '..GGGGG..',
+        '.GGGGWGG.',
+        'GGGGGGGGG',
+        '...BBB...',
+        '...BBB...'
+      ]
+    },
+    {
+      id: 'reindeer', name: 'Nordic Reindeer',
+      colors: { W: '#FCFDFE', I: '#9EC5E5', B: '#1D5B96' },
+      grid: [
+        'I..I......',
+        '.II.......',
+        '.WWWW.....',
+        'BWWWW.....',
+        '.WWWWWWWW.',
+        '..WWWWWWWW',
+        '..WW....WW',
+        '..WW....WW'
+      ]
+    },
+    {
+      id: 'cabin', name: 'Cozy Timber Cabin',
+      colors: { W: '#FCFDFE', B: '#1D5B96', Y: '#B87D28', S: '#9EC5E5' },
+      grid: [
+        '......SS...',
+        '.....S.....',
+        '....WWW....',
+        '..WWWWWWW..',
+        '.WWWWWWWWW.',
+        'BBBBBBBBBBB',
+        'BBYYBBBYYBB',
+        'BBBBBBBBBBB'
+      ]
+    },
+    {
+      id: 'mountain', name: 'Glacier Peak',
+      colors: { W: '#FCFDFE', B: '#4A89C4', D: '#1D5B96' },
+      grid: [
+        '.....W.....',
+        '....WWW....',
+        '...WWBWW...',
+        '..WWBBBWW..',
+        '.DDBBBBBDD.',
+        'DDBBBBBBBDD'
+      ]
+    },
+    {
+      id: 'cocoa', name: 'Hot Cocoa Mug',
+      colors: { W: '#FCFDFE', S: '#9EC5E5', C: '#5C3A21', B: '#4A89C4' },
+      grid: [
+        '..S...S...',
+        '...S...S..',
+        '..........',
+        'WWWWWWWW..',
+        'WCCCCCCWWW',
+        'WBBBBBBW.W',
+        'WCCCCCCWWW',
+        'WWWWWWWW..',
+        '.WWWWWW...'
+      ]
+    },
+    {
+      id: 'mittens', name: 'Knit Mittens',
+      colors: { B: '#4A89C4', W: '#FCFDFE' },
+      grid: [
+        '.BBB....BBB.',
+        'BBWBB..BBWBB',
+        'BBBBBBBBBBBB',
+        'BBWBB..BBWBB',
+        '.BBB....BBB.',
+        '.WWW....WWW.'
+      ]
+    }
+  ],
+  tech: [
+    {
+      id: 'crt', name: 'CRT Monitor',
+      colors: { W: '#FCFDFE', G: '#A9B7C4', B: '#1D5B96', I: '#9EC5E5' },
+      grid: [
+        'WWWWWWWWWWWW',
+        'WBBBBBBBBBBW',
+        'WBIIBBBBBBBW',
+        'WBBBBIIBBBBW',
+        'WBBBBBBBBBBW',
+        'WWWWWWWWWWWW',
+        '.GGGGGGGGGG.',
+        'GGGGGGGGGGGG'
+      ]
+    },
+    {
+      id: 'floppy', name: '3.5" Floppy Disk',
+      colors: { B: '#1D5B96', W: '#FCFDFE', S: '#A9B7C4', D: '#0F2942' },
+      grid: [
+        'BBBBBBBBBB.',
+        'BBWWWWWWBBB',
+        'BBWDDDDWBBB',
+        'BBWWWWWWBBB',
+        'BBBBBBBBBBB',
+        'BBSSSSSSSBB',
+        'BBSDDDDSSBB',
+        'BBSSSSSSSBB',
+        'BBBBBBBBBBB'
+      ]
+    },
+    {
+      id: 'keyboard', name: 'Mech Keyboard',
+      colors: { W: '#FCFDFE', G: '#A9B7C4', B: '#4A89C4' },
+      grid: [
+        'GGGGGGGGGGGGGG',
+        'GW.W.W.W.W.W.G',
+        'G.W.W.W.W.W.BG',
+        'GW.WWWWWWW.W.G',
+        'GGGGGGGGGGGGGG'
+      ]
+    },
+    {
+      id: 'terminal', name: 'Terminal Prompt',
+      colors: { D: '#0F2942', W: '#FCFDFE', I: '#9EC5E5' },
+      grid: [
+        'DDDDDDDDDDDD',
+        'DII.II.II..D',
+        'DDDDDDDDDDDD',
+        'D.W........D',
+        'D..W..IIII.D',
+        'D.W........D',
+        'DDDDDDDDDDDD'
+      ]
+    },
+    {
+      id: 'power', name: 'Power Symbol',
+      colors: { I: '#9EC5E5', W: '#FCFDFE' },
+      grid: [
+        '....W....',
+        '..I.W.I..',
+        '.I..W..I.',
+        'I...W...I',
+        'I.......I',
+        '.I.....I.',
+        '..IIIII..'
+      ]
+    },
+    {
+      id: 'wifi', name: 'Wi-Fi Signal',
+      colors: { I: '#9EC5E5', W: '#FCFDFE' },
+      grid: [
+        '..IIIIIII..',
+        '.I.......I.',
+        '...WWWWW...',
+        '..W.....W..',
+        '....III....',
+        '.....W.....'
+      ]
+    },
+    {
+      id: 'gamepad', name: 'Retro Gamepad',
+      colors: { W: '#FCFDFE', D: '#0F2942', B: '#4A89C4' },
+      grid: [
+        '.WWWWWWWWWWWW.',
+        'WWWWWWWWWWWWWW',
+        'WWDDWWWWWWBBWW',
+        'WDDDDWWWWBBWWW',
+        'WWDDWWWWWWWWWW',
+        'WWWWWWWWWWWWWW',
+        '.WWWW....WWWW.'
+      ]
+    },
+    {
+      id: 'bug', name: 'System Glitch Bug',
+      colors: { I: '#9EC5E5', W: '#FCFDFE', R: '#9E2A2B' },
+      grid: [
+        '.I......I.',
+        '..I.II.I..',
+        '..RRRRRR..',
+        'I.RWRRWR.I',
+        '.RRRRRRRR.',
+        'I.RRWWRR.I',
+        '.RRRRRRRR.',
+        'I..RRRR..I'
+      ]
+    }
+  ],
+  nerdy: [
+    {
+      id: 'invader', name: 'Space Invader',
+      colors: { I: '#9EC5E5', D: '#0F2942' },
+      grid: [
+        '..I.....I..',
+        '...I...I...',
+        '..IIIIIII..',
+        '.IIDIIIDII.',
+        'IIIIIIIIIII',
+        'I.IIIIIII.I',
+        'I.I.....I.I',
+        '...II.II...'
+      ]
+    },
+    {
+      id: 'dragon', name: '8-Bit Wyvern',
+      colors: { B: '#4A89C4', I: '#9EC5E5', W: '#FCFDFE' },
+      grid: [
+        '......BB....',
+        '.....BBBB...',
+        '....BBBWBB..',
+        '...BBBBBB...',
+        '..BBBBBBBB..',
+        '.BBBB.BBBB..',
+        'BBBB..BBBB..',
+        'BB....BBBB.I',
+        '......BBBBWW'
+      ]
+    },
+    {
+      id: 'd20', name: 'D20 Polyhedron',
+      colors: { B: '#1D5B96', I: '#4A89C4', W: '#FCFDFE' },
+      grid: [
+        '....BB....',
+        '..BBBBBB..',
+        '.BBIIIIBB.',
+        'BBIWWWWIBB',
+        'BBIWWWWIBB',
+        '.BBIIIIBB.',
+        '..BBBBBB..',
+        '....BB....'
+      ]
+    },
+    {
+      id: 'rocket', name: 'Orbital Rocket',
+      colors: { W: '#FCFDFE', B: '#4A89C4', G: '#B87D28' },
+      grid: [
+        '....W....',
+        '...WWW...',
+        '...WBW...',
+        '..WWBWW..',
+        '..WWWWW..',
+        '.BWWWWWB.',
+        'BB.WWW.BB',
+        '....G....',
+        '...GGG...'
+      ]
+    },
+    {
+      id: 'heart', name: 'Pixel Heart',
+      colors: { R: '#9E2A2B', W: '#FCFDFE' },
+      grid: [
+        '.RR...RR.',
+        'RRRR.RRRR',
+        'RWWRRRRRR',
+        'RWRRRRRRR',
+        '.RRRRRRR.',
+        '..RRRRR..',
+        '...RRR...',
+        '....R....'
+      ]
+    },
+    {
+      id: 'robot', name: 'Automaton Head',
+      colors: { S: '#A9B7C4', W: '#FCFDFE', B: '#1D5B96' },
+      grid: [
+        '....W....',
+        '....S....',
+        '.SSSSSSS.',
+        'SWBWSWBWS',
+        'SSSSSSSSS',
+        'SSWWWWWS.',
+        '.SSSSSSS.'
+      ]
+    },
+    {
+      id: 'ufo', name: 'Winter Saucer',
+      colors: { I: '#9EC5E5', S: '#A9B7C4', W: '#FCFDFE' },
+      grid: [
+        '....III....',
+        '...IIIII...',
+        '.SSSSSSSSS.',
+        'SSWSSWSSWSS',
+        '.SSSSSSSSS.',
+        '...I...I...'
+      ]
+    },
+    {
+      id: 'potion', name: 'Mana Flask',
+      colors: { W: '#FCFDFE', B: '#4A89C4', I: '#9EC5E5', G: '#B87D28' },
+      grid: [
+        '...GGG...',
+        '...WWW...',
+        '....W....',
+        '..WWWWW..',
+        '.WBBBBBW.',
+        'WBBIBBBBW',
+        'WBBBBBBBW',
+        '.WWWWWWW.'
+      ]
+    }
+  ]
+};
+
+const FAIR_ISLE_BORDERS = [
+  {
+    id: 'selbu_band', name: 'Selbu Diamond Row',
+    pattern: [
+      '00010000',
+      '00101000',
+      '01010100',
+      '00101000',
+      '00010000'
+    ]
+  },
+  {
+    id: 'nordic_wave', name: 'Fjord Chevron Wave',
+    pattern: [
+      '10000001',
+      '01000010',
+      '00100100',
+      '00011000'
+    ]
+  },
+  {
+    id: 'alpine_trees', name: 'Alpine Pine Border',
+    pattern: [
+      '00010000',
+      '00111000',
+      '01111100',
+      '11111110',
+      '00010000'
+    ]
+  },
+  {
+    id: 'snow_cross', name: 'Winter Cross Stitch',
+    pattern: [
+      '00010000',
+      '01010100',
+      '00111000',
+      '01010100',
+      '00010000'
+    ]
+  },
+  {
+    id: 'circuit_bus', name: '8-Bit Circuit Trace',
+    pattern: [
+      '11100000',
+      '00111011',
+      '00001110',
+      '11000000'
+    ]
+  },
+  {
+    id: 'pixel_chain', name: 'Interlocking Link',
+    pattern: [
+      '01110000',
+      '10001110',
+      '01110001',
+      '00001110'
+    ]
+  }
+];
+
+// ============================================================================
+// 2. STUDIO STATE & HISTORY STACK
+// ============================================================================
+const state = {
+  viewMode: 'sweater', // 'sweater' | 'flat'
+  tool: 'pencil',      // 'select' | 'pencil' | 'eraser' | 'bucket' | 'line' | 'rect' | 'band' | 'eyedropper' | 'borderStamp' | 'stamp'
+  brushSize: 1,
+  activeBorderStamp: null,
+  activePixelStamp: null,
+  hoverCell: null,
+
+  activeColor: '#FCFDFE',
+  bodyColor: '#0F2942',
+  trimColor: '#1D5B96',
+  knitTexture: 'chunky', // 'off' | 'subtle' | 'chunky'
+  symmetry: 'tile8',
+  showGrid: true,
+  showGuides: true,
+  zoom: 1.0,
+  zoomMode: 'fit', // 'fit' | 'manual'
+
+  gridCols: 72,
+  gridRows: 54,
+  grid: [],
+
+  layers: [],
+  selectedLayerId: null,
+
+  isDrawing: false,
+  dragStart: null,
+  dragMode: null,
+  dragLayerOrig: null,
+  lineStartCell: null,
+
+  undoStack: [],
+  redoStack: []
+};
+
+let stitchPatternCache = null;
+let stitchPatternKey = null;
+
+// ============================================================================
+// 3. INITIALIZATION & UI BUILDERS
+// ============================================================================
+const canvas = document.getElementById('studioCanvas');
+const ctx = canvas.getContext('2d');
+
+function init() {
+  buildYarnPaletteUI();
+  buildStampsUI();
+  buildBordersUI();
+  initGrid(state.gridCols, state.gridRows);
+  loadPresetTemplate('sysadmin', false);
+  setupCanvasEvents();
+
+  const viewport = document.getElementById('canvasViewport');
+  if (window.ResizeObserver && viewport) {
+    const ro = new ResizeObserver(() => fitCanvasToStage());
+    ro.observe(viewport);
+  }
+  window.addEventListener('resize', fitCanvasToStage);
+  window.addEventListener('keydown', handleKeyDown);
+  // Web fonts load on first use; redraw once they arrive so lettering
+  // doesn't stay in the fallback font until the next click
+  if (document.fonts) document.fonts.addEventListener('loadingdone', () => render());
+  fitCanvasToStage();
+}
+
+function buildYarnPaletteUI() {
+  const container = document.getElementById('yarnPaletteGrid');
+  container.innerHTML = '';
+  NORDIC_YARNS.forEach(yarn => {
+    const btn = document.createElement('button');
+    btn.className = 'w-full aspect-square border border-[#0F2942] cursor-pointer relative group';
+    btn.style.backgroundColor = yarn.hex;
+    btn.title = `${yarn.name} (${yarn.hex})`;
+    btn.onclick = () => setActiveColor(yarn.hex, yarn.name);
+    container.appendChild(btn);
+  });
+}
+
+function setActiveColor(hex, labelName = null) {
+  state.activeColor = hex;
+  document.getElementById('activeColorHex').textContent = labelName ? `${labelName.toUpperCase()} (${hex.toUpperCase()})` : hex.toUpperCase();
+  document.getElementById('customYarnColor').value = hex;
+  if (state.tool === 'select' || state.tool === 'eraser') {
+    setTool('pencil');
+  }
+}
+
+function setGarmentColors(bodyHex, trimHex) {
+  saveSnapshot();
+  state.bodyColor = bodyHex;
+  state.trimColor = trimHex;
+  syncColorPickers();
+  render();
+}
+
+function setBrushSize(sz) {
+  state.brushSize = sz;
+  [1, 2, 3].forEach(n => {
+    const btn = document.getElementById('brush-' + n);
+    if (n === sz) {
+      btn.className = 'brush-btn px-2.5 py-1 font-spec text-[11px] font-semibold bg-[#0F2942] text-[#FCFDFE] cursor-pointer';
+    } else {
+      btn.className = 'brush-btn px-2.5 py-1 font-spec text-[11px] font-semibold text-[#0F2942] border-l border-[#0F2942] cursor-pointer';
+    }
+  });
+}
+
+function buildStampsUI() {
+  ['winter', 'tech', 'nerdy'].forEach(cat => {
+    const gridEl = document.getElementById('stampsGrid-' + cat);
+    gridEl.innerHTML = '';
+    PIXEL_STAMPS[cat].forEach(stamp => {
+      const btn = document.createElement('button');
+      btn.className = 'p-2 bg-[#FCFDFE] hover:bg-[#DFE7F0] border border-[#0F2942] flex items-center gap-2.5 text-left cursor-pointer';
+
+      const previewBox = document.createElement('div');
+      previewBox.className = 'w-9 h-9 bg-[#0F2942] flex items-center justify-center shrink-0 p-1';
+
+      const mini = document.createElement('canvas');
+      const rows = stamp.grid.length;
+      const cols = stamp.grid[0].length;
+      mini.width = cols * 3;
+      mini.height = rows * 3;
+      const mctx = mini.getContext('2d');
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const ch = stamp.grid[r][c];
+          if (ch !== '.' && stamp.colors[ch]) {
+            mctx.fillStyle = stamp.colors[ch];
+            mctx.fillRect(c * 3, r * 3, 3, 3);
+          }
+        }
+      }
+      mini.className = 'max-w-full max-h-full object-contain';
+      previewBox.appendChild(mini);
+
+      const label = document.createElement('span');
+      label.className = 'text-[11px] font-semibold text-[#0F2942] leading-tight';
+      label.textContent = stamp.name;
+
+      btn.appendChild(previewBox);
+      btn.appendChild(label);
+      btn.onclick = () => selectPixelStamp(stamp);
+      gridEl.appendChild(btn);
+    });
+  });
+}
+
+function switchStampCategory(cat) {
+  ['winter', 'tech', 'nerdy'].forEach(c => {
+    const btn = document.getElementById('stampCat-' + c);
+    const grid = document.getElementById('stampsGrid-' + c);
+    if (c === cat) {
+      btn.className = 'py-2 px-1 bg-[#0F2942] text-[#FCFDFE] cursor-pointer' + (c !== 'winter' ? ' border-l border-[#0F2942]' : '');
+      grid.classList.remove('hidden');
+    } else {
+      btn.className = 'py-2 px-1 text-[#0F2942] hover:bg-[#C5D3E0] cursor-pointer' + (c !== 'winter' ? ' border-l border-[#0F2942]' : '');
+      grid.classList.add('hidden');
+    }
+  });
+}
+
+function buildBordersUI() {
+  const container = document.getElementById('borderStampsList');
+  FAIR_ISLE_BORDERS.forEach(border => {
+    const btn = document.createElement('button');
+    btn.className = 'px-2 py-1.5 bg-[#FCFDFE] hover:bg-[#DFE7F0] border border-[#0F2942] text-[11px] font-medium text-[#0F2942] text-left truncate cursor-pointer';
+    btn.textContent = border.name;
+    btn.onclick = () => {
+      state.activeBorderStamp = border;
+      setTool('borderStamp');
+      showToast(`Band Stamper active: click any row to weave "${border.name}"`);
+    };
+    container.appendChild(btn);
+  });
+}
+
+// ============================================================================
+// 4. GRID STATE & UNDO/REDO HISTORY
+// ============================================================================
+function initGrid(cols, rows) {
+  state.gridCols = cols;
+  state.gridRows = rows;
+  state.grid = Array.from({ length: rows }, () => Array(cols).fill(null));
+  document.getElementById('gridSizeBadge').textContent = `${cols} × ${rows}`;
+}
+
+function saveSnapshot() {
+  state.undoStack.push({
+    gridCols: state.gridCols,
+    gridRows: state.gridRows,
+    grid: state.grid.map(row => [...row]),
+    layers: state.layers.map(l => ({ ...l })),
+    bodyColor: state.bodyColor,
+    trimColor: state.trimColor
+  });
+  if (state.undoStack.length > 35) state.undoStack.shift();
+  state.redoStack = [];
+}
+
+function undoAction() {
+  if (state.undoStack.length === 0) return;
+  state.redoStack.push({
+    gridCols: state.gridCols,
+    gridRows: state.gridRows,
+    grid: state.grid.map(row => [...row]),
+    layers: state.layers.map(l => ({ ...l })),
+    bodyColor: state.bodyColor,
+    trimColor: state.trimColor
+  });
+  restoreSnapshot(state.undoStack.pop());
+  showToast('Undid last action');
+}
+
+function redoAction() {
+  if (state.redoStack.length === 0) return;
+  state.undoStack.push({
+    gridCols: state.gridCols,
+    gridRows: state.gridRows,
+    grid: state.grid.map(row => [...row]),
+    layers: state.layers.map(l => ({ ...l })),
+    bodyColor: state.bodyColor,
+    trimColor: state.trimColor
+  });
+  restoreSnapshot(state.redoStack.pop());
+  showToast('Redid action');
+}
+
+function restoreSnapshot(snap) {
+  state.gridCols = snap.gridCols;
+  state.gridRows = snap.gridRows;
+  state.grid = snap.grid;
+  state.layers = snap.layers;
+  state.bodyColor = snap.bodyColor;
+  state.trimColor = snap.trimColor;
+  syncColorPickers();
+  document.getElementById('gridSizeBadge').textContent = `${state.gridCols} × ${state.gridRows}`;
+  updateLayersUI();
+  render();
+}
+
+function resizeKnitGrid(newCols, newRows) {
+  saveSnapshot();
+  const oldGrid = state.grid;
+  const oldRows = state.gridRows;
+  const oldCols = state.gridCols;
+  state.grid = Array.from({ length: newRows }, (_, r) =>
+    Array.from({ length: newCols }, (_, c) => {
+      const sr = Math.floor((r / newRows) * oldRows);
+      const sc = Math.floor((c / newCols) * oldCols);
+      return oldGrid[sr] ? oldGrid[sr][sc] : null;
+    })
+  );
+  state.gridCols = newCols;
+  state.gridRows = newRows;
+  document.getElementById('gridSizeBadge').textContent = `${newCols} × ${newRows}`;
+  render();
+  showToast(`Matrix resized to ${newCols} × ${newRows} stitches`);
+}
+
+function clearKnitGrid() {
+  saveSnapshot();
+  initGrid(state.gridCols, state.gridRows);
+  render();
+  showToast('Cleared stitch matrix');
+}
+
+// ============================================================================
+// 5. FOUR STARTER SWEATER TEMPLATES (NORDIC & RETRO TECH WINTER)
+// ============================================================================
+function loadPresetTemplate(presetId, recordHistory = true) {
+  if (recordHistory) saveSnapshot();
+  state.layers = [];
+  state.selectedLayerId = null;
+  cancelStampMode();
+  initGrid(72, 54);
+
+  if (presetId === 'blank') {
+    state.bodyColor = '#0F2942';
+    state.trimColor = '#1D5B96';
+    syncColorPickers();
+    updateLayersUI();
+    render();
+    return;
+  }
+
+  if (presetId === 'sysadmin') {
+    state.bodyColor = '#0F2942';
+    state.trimColor = '#1D5B96';
+
+    weaveBorderAtRow(2, FAIR_ISLE_BORDERS[4], '#9EC5E5');
+    weaveBorderAtRow(7, FAIR_ISLE_BORDERS[1], '#FCFDFE');
+    fillRowBand(12, 14, '#1D5B96');
+    weaveBorderAtRow(12, FAIR_ISLE_BORDERS[3], '#FCFDFE');
+
+    fillRowBand(38, 40, '#1D5B96');
+    weaveBorderAtRow(38, FAIR_ISLE_BORDERS[0], '#9EC5E5');
+    weaveBorderAtRow(44, FAIR_ISLE_BORDERS[1], '#FCFDFE');
+    weaveBorderAtRow(48, FAIR_ISLE_BORDERS[3], '#9EC5E5');
+
+    const crt = PIXEL_STAMPS.tech.find(s => s.id === 'crt');
+    addStampAsLayer(crt, 0.5, 0.54, 156);
+
+    const invader = PIXEL_STAMPS.nerdy.find(s => s.id === 'invader');
+    addStampAsLayer(invader, 0.24, 0.54, 68);
+    addStampAsLayer(invader, 0.76, 0.54, 68);
+
+    state.layers.push({
+      id: uid(), type: 'text', name: '404: WARMTH',
+      text: '404: WARMTH NOT FOUND',
+      font: "'Silkscreen', monospace",
+      color: '#FCFDFE', outline: '#0F2942', useOutline: true,
+      useBanner: false, bannerColor: '#1D5B96',
+      curve: 0, x: 0.5, y: 0.32, w: 345, h: 30, rotation: 0, flipX: false, knitify: true
+    });
+    state.layers.push({
+      id: uid(), type: 'text', name: 'REBOOT WINTER',
+      text: 'REBOOTING WINTER.SH',
+      font: "'Press Start 2P', monospace",
+      color: '#9EC5E5', outline: '#0F2942', useOutline: true,
+      useBanner: false, bannerColor: '#1D5B96',
+      curve: 0, x: 0.5, y: 0.37, w: 315, h: 24, rotation: 0, flipX: false, knitify: true
+    });
+  } else if (presetId === 'selbu') {
+    state.bodyColor = '#1D5B96';
+    state.trimColor = '#0F2942';
+
+    fillRowBand(2, 9, '#FCFDFE');
+    weaveBorderAtRow(3, FAIR_ISLE_BORDERS[0], '#0F2942');
+    weaveBorderAtRow(11, FAIR_ISLE_BORDERS[1], '#9EC5E5');
+
+    fillRowBand(38, 45, '#FCFDFE');
+    weaveBorderAtRow(39, FAIR_ISLE_BORDERS[2], '#0F2942');
+    weaveBorderAtRow(47, FAIR_ISLE_BORDERS[3], '#FCFDFE');
+
+    const selbu = PIXEL_STAMPS.winter.find(s => s.id === 'selbu');
+    addStampAsLayer(selbu, 0.5, 0.45, 160);
+
+    const reindeer = PIXEL_STAMPS.winter.find(s => s.id === 'reindeer');
+    addStampAsLayer(reindeer, 0.26, 0.46, 90);
+    addStampAsLayer(reindeer, 0.74, 0.46, 90, true);
+
+    state.layers.push({
+      id: uid(), type: 'text', name: 'NORDIC SELBU',
+      text: 'NORDIC WINTER 2026',
+      font: "'Cinzel', serif",
+      color: '#FCFDFE', outline: '#0F2942', useOutline: true,
+      useBanner: true, bannerColor: '#0F2942',
+      curve: 0, x: 0.5, y: 0.63, w: 315, h: 30, rotation: 0, flipX: false, knitify: true
+    });
+  } else if (presetId === 'alpine') {
+    state.bodyColor = '#F6F8FA';
+    state.trimColor = '#0F2942';
+
+    weaveBorderAtRow(2, FAIR_ISLE_BORDERS[3], '#0F2942');
+    weaveBorderAtRow(8, FAIR_ISLE_BORDERS[1], '#1D5B96');
+    weaveBorderAtRow(40, FAIR_ISLE_BORDERS[2], '#1B4332');
+    weaveBorderAtRow(47, FAIR_ISLE_BORDERS[0], '#0F2942');
+
+    const cabin = PIXEL_STAMPS.winter.find(s => s.id === 'cabin');
+    addStampAsLayer(cabin, 0.5, 0.48, 152);
+
+    const pine = PIXEL_STAMPS.winter.find(s => s.id === 'pine');
+    addStampAsLayer(pine, 0.25, 0.48, 98);
+    addStampAsLayer(pine, 0.75, 0.48, 98);
+
+    state.layers.push({
+      id: uid(), type: 'text', name: 'ALPINE LODGE',
+      text: 'ALPINE WINTER LODGE',
+      font: "'Alfa Slab One', serif",
+      color: '#0F2942', outline: '#9EC5E5', useOutline: false,
+      useBanner: false, bannerColor: '#1D5B96',
+      curve: -12, x: 0.5, y: 0.29, w: 330, h: 32, rotation: 0, flipX: false, knitify: true
+    });
+  }
+
+  syncColorPickers();
+  updateLayersUI();
+  render();
+}
+
+function syncColorPickers() {
+  document.getElementById('sweaterBodyColor').value = state.bodyColor;
+  document.getElementById('sweaterTrimColor').value = state.trimColor;
+}
+
+function fillRowBand(startRow, endRow, color) {
+  for (let r = startRow; r <= endRow && r < state.gridRows; r++) {
+    for (let c = 0; c < state.gridCols; c++) {
+      state.grid[r][c] = color;
+    }
+  }
+}
+
+function weaveBorderAtRow(startRow, borderObj, color) {
+  const pat = borderObj.pattern;
+  const pRows = pat.length;
+  const pCols = pat[0].length;
+  for (let r = 0; r < pRows; r++) {
+    const targetR = startRow + r;
+    if (targetR >= state.gridRows) break;
+    for (let c = 0; c < state.gridCols; c++) {
+      if (pat[r][c % pCols] === '1') {
+        state.grid[targetR][c] = color;
+      }
+    }
+  }
+}
+
+// ============================================================================
+// 6. DRAWING TOOLS, SYMMETRY LOOM & LIVE STAMP GHOST PREVIEW
+// ============================================================================
+function setTool(toolName) {
+  state.tool = toolName;
+  if (toolName !== 'stamp') {
+    state.activePixelStamp = null;
+    document.getElementById('cancelStampBtn').classList.add('hidden');
+  }
+  document.querySelectorAll('.tool-cell').forEach(b => b.classList.remove('tool-cell-active'));
+  const activeBtn = document.getElementById('tool-' + toolName);
+  if (activeBtn) activeBtn.classList.add('tool-cell-active');
+
+  const names = {
+    select: 'Select & Drag Layer',
+    pencil: 'Single Stitch',
+    eraser: 'Stitch Eraser',
+    bucket: 'Yarn Flood Fill',
+    line: 'Straight Line',
+    rect: 'Stitch Frame',
+    band: 'Horizontal Row',
+    eyedropper: 'Yarn Sampler',
+    borderStamp: 'Fair Isle Band Stamper',
+    stamp: 'Motif Stamp Preview'
+  };
+  document.getElementById('activeToolLabel').textContent = names[toolName] || toolName;
+  canvas.style.cursor = toolName === 'select' ? 'move' : 'crosshair';
+  render();
+}
+
+function selectPixelStamp(stamp) {
+  const mode = document.getElementById('stampTargetMode').value;
+  if (mode === 'layer') {
+    saveSnapshot();
+    addStampAsLayer(stamp, 0.5, 0.5, 130);
+    setTool('select');
+    render();
+    showToast(`Dropped "${stamp.name}" as draggable layer`);
+  } else {
+    state.activePixelStamp = stamp;
+    setTool('stamp');
+    document.getElementById('cancelStampBtn').classList.remove('hidden');
+    showToast(`Stamp ready: hover & click grid to place "${stamp.name}"`);
+  }
+}
+
+function cancelStampMode() {
+  state.activePixelStamp = null;
+  document.getElementById('cancelStampBtn').classList.add('hidden');
+  if (state.tool === 'stamp') setTool('pencil');
+  render();
+}
+
+function stampPixelGridAt(stamp, centerR, centerC) {
+  const rows = stamp.grid.length;
+  const cols = stamp.grid[0].length;
+  const startR = centerR - Math.floor(rows / 2);
+  const startC = centerC - Math.floor(cols / 2);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const ch = stamp.grid[r][c];
+      if (ch !== '.' && stamp.colors[ch]) {
+        const tr = startR + r;
+        const tc = startC + c;
+        if (tr >= 0 && tr < state.gridRows && tc >= 0 && tc < state.gridCols) {
+          state.grid[tr][tc] = stamp.colors[ch];
+        }
+      }
+    }
+  }
+}
+
+function applyBrushWithSymmetry(centerR, centerC, color) {
+  const offset = Math.floor(state.brushSize / 2);
+  for (let dr = 0; dr < state.brushSize; dr++) {
+    for (let dc = 0; dc < state.brushSize; dc++) {
+      applySymmetryPaint(centerR + dr - offset, centerC + dc - offset, color);
+    }
+  }
+}
+
+function applySymmetryPaint(row, col, color) {
+  const rows = state.gridRows;
+  const cols = state.gridCols;
+  const setCell = (r, c) => {
+    if (r >= 0 && r < rows && c >= 0 && c < cols) {
+      state.grid[r][c] = color;
+    }
+  };
+
+  setCell(row, col);
+
+  if (state.symmetry === 'horizontal') {
+    setCell(row, cols - 1 - col);
+  } else if (state.symmetry === 'vertical') {
+    setCell(rows - 1 - row, col);
+  } else if (state.symmetry === 'quad') {
+    setCell(row, cols - 1 - col);
+    setCell(rows - 1 - row, col);
+    setCell(rows - 1 - row, cols - 1 - col);
+  } else if (state.symmetry === 'tile8' || state.symmetry === 'tile12' || state.symmetry === 'tile16') {
+    const period = state.symmetry === 'tile8' ? 8 : (state.symmetry === 'tile12' ? 12 : 16);
+    const modCol = ((col % period) + period) % period;
+    for (let c = modCol; c < cols; c += period) {
+      setCell(row, c);
+    }
+  }
+}
+
+function floodFillGrid(startR, startC, fillColor) {
+  const rows = state.gridRows;
+  const cols = state.gridCols;
+  if (startR < 0 || startR >= rows || startC < 0 || startC >= cols) return;
+  const targetColor = state.grid[startR][startC];
+  if (targetColor === fillColor) return;
+
+  const stack = [[startR, startC]];
+  const visited = new Set();
+  while (stack.length > 0) {
+    const [r, c] = stack.pop();
+    const key = r + ',' + c;
+    if (visited.has(key)) continue;
+    if (r < 0 || r >= rows || c < 0 || c >= cols) continue;
+    if (state.grid[r][c] !== targetColor) continue;
+
+    visited.add(key);
+    state.grid[r][c] = fillColor;
+    stack.push([r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]);
+  }
+}
+
+function drawGridLine(r0, c0, r1, c1, color) {
+  let dr = Math.abs(r1 - r0), dc = Math.abs(c1 - c0);
+  let sr = r0 < r1 ? 1 : -1, sc = c0 < c1 ? 1 : -1;
+  let err = dc - dr;
+  while (true) {
+    applySymmetryPaint(r0, c0, color);
+    if (r0 === r1 && c0 === c1) break;
+    let e2 = 2 * err;
+    if (e2 > -dr) { err -= dr; c0 += sc; }
+    if (e2 < dc) { err += dc; r0 += sr; }
+  }
+}
+
+function drawGridRect(r0, c0, r1, c1, color) {
+  const minR = Math.min(r0, r1), maxR = Math.max(r0, r1);
+  const minC = Math.min(c0, c1), maxC = Math.max(c0, c1);
+  for (let r = minR; r <= maxR; r++) {
+    for (let c = minC; c <= maxC; c++) {
+      if (r === minR || r === maxR || c === minC || c === maxC) {
+        applySymmetryPaint(r, c, color);
+      }
+    }
+  }
+}
+
+// ============================================================================
+// 7. FLOATING PATCHES, LETTERING & LAYER STACK
+// ============================================================================
+function uid() {
+  return 'layer_' + Math.random().toString(36).slice(2, 9);
+}
+
+function stampToOffscreenCanvas(stamp) {
+  if (!stamp || !stamp.grid || !stamp.grid.length) return null;
+  const rows = stamp.grid.length;
+  const cols = stamp.grid[0].length;
+  const off = document.createElement('canvas');
+  const scale = 16;
+  off.width = cols * scale;
+  off.height = rows * scale;
+  const octx = off.getContext('2d');
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const ch = stamp.grid[r][c];
+      if (ch !== '.' && stamp.colors[ch]) {
+        octx.fillStyle = stamp.colors[ch];
+        octx.fillRect(c * scale, r * scale, scale, scale);
+      }
+    }
+  }
+  return off;
+}
+
+function addStampAsLayer(stamp, normX = 0.5, normY = 0.5, targetWidth = 130, flipX = false) {
+  if (!stamp) return;
+  const off = stampToOffscreenCanvas(stamp);
+  if (!off) return;
+  const aspect = off.height / off.width;
+  const layer = {
+    id: uid(),
+    type: 'image',
+    name: stamp.name,
+    img: off,
+    x: normX,
+    y: normY,
+    w: targetWidth,
+    h: targetWidth * aspect,
+    rotation: 0,
+    flipX: flipX,
+    knitify: true
+  };
+  state.layers.push(layer);
+  state.selectedLayerId = layer.id;
+  updateLayersUI();
+}
+
+function addTextLayer() {
+  const txt = document.getElementById('textInput').value.trim();
+  if (!txt) {
+    showToast('Enter sweater slogan text first');
+    return;
+  }
+  saveSnapshot();
+  const font = document.getElementById('fontFamilySelect').value;
+  const color = document.getElementById('textColorInput').value;
+  const outline = document.getElementById('textOutlineInput').value;
+  const useOutline = document.getElementById('textOutlineCheck').checked;
+  const useBanner = document.getElementById('textBannerCheck').checked;
+  const bannerColor = document.getElementById('textBannerColor').value;
+  const curve = parseInt(document.getElementById('textCurveSlider').value, 10) || 0;
+
+  const layer = {
+    id: uid(),
+    type: 'text',
+    name: txt.slice(0, 18),
+    text: txt,
+    font,
+    color,
+    outline,
+    useOutline,
+    useBanner,
+    bannerColor,
+    curve,
+    x: 0.5,
+    y: 0.45,
+    w: Math.min(340, Math.max(180, txt.length * 14)),
+    h: 36,
+    rotation: 0,
+    flipX: false,
+    knitify: true
+  };
+  state.layers.push(layer);
+  state.selectedLayerId = layer.id;
+  updateLayersUI();
+  setTool('select');
+  render();
+  showToast('Placed lettering layer on sweater');
+}
+
+function quickAddSlogan(slogan) {
+  document.getElementById('textInput').value = slogan;
+  addTextLayer();
+}
+
+function handleLayerImageUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      saveSnapshot();
+      const maxDim = 180;
+      const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
+      const layer = {
+        id: uid(),
+        type: 'image',
+        name: file.name.slice(0, 16),
+        img,
+        x: 0.5,
+        y: 0.5,
+        w: Math.round(img.width * scale),
+        h: Math.round(img.height * scale),
+        rotation: 0,
+        flipX: false,
+        knitify: true
+      };
+      state.layers.push(layer);
+      state.selectedLayerId = layer.id;
+      updateLayersUI();
+      setTool('select');
+      render();
+      showToast('Uploaded center graphic (drag corner handle to resize)');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+// ============================================================================
+// 8. IMAGE-TO-KNIT CONVERTER (QUANTIZATION & FLOYD-STEINBERG DITHERING)
+// ============================================================================
+let loadedSourceImageForPixelate = null;
+let quantizedGridResult = null;
+let quantizeTimer = null;
+
+function handlePixelateImageSelect(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      loadedSourceImageForPixelate = img;
+      document.getElementById('pixelateControls').classList.remove('hidden');
+      schedulePixelatePreview();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function schedulePixelatePreview() {
+  if (!loadedSourceImageForPixelate) return;
+  const box = document.getElementById('quantizeStatusBox');
+  const step = document.getElementById('quantizeStepText');
+  const bar = document.getElementById('quantizeBar');
+  const pct = document.getElementById('quantizePct');
+  box.classList.remove('hidden');
+  step.textContent = 'Resampling to stitch grid...';
+  bar.style.width = '40%';
+  pct.textContent = '40%';
+
+  clearTimeout(quantizeTimer);
+  quantizeTimer = setTimeout(() => {
+    step.textContent = 'Quantizing winter yarn palette...';
+    bar.style.width = '90%';
+    pct.textContent = '90%';
+    previewPixelatedImage();
+    setTimeout(() => {
+      bar.style.width = '100%';
+      pct.textContent = '100%';
+      setTimeout(() => box.classList.add('hidden'), 180);
+    }, 60);
+  }, 60);
+}
+
+function previewPixelatedImage() {
+  if (!loadedSourceImageForPixelate) return;
+  const targetW = parseInt(document.getElementById('pixWidthSlider').value, 10);
+  const numColors = parseInt(document.getElementById('pixColorsSlider').value, 10);
+  const dither = document.getElementById('pixDitherCheck').checked;
+  const stripWhite = document.getElementById('pixRemoveBgCheck').checked;
+
+  const aspect = loadedSourceImageForPixelate.height / loadedSourceImageForPixelate.width;
+  const targetH = Math.max(8, Math.round(targetW * aspect));
+
+  const off = document.createElement('canvas');
+  off.width = targetW;
+  off.height = targetH;
+  const octx = off.getContext('2d');
+  octx.drawImage(loadedSourceImageForPixelate, 0, 0, targetW, targetH);
+
+  const imgData = octx.getImageData(0, 0, targetW, targetH);
+  const data = imgData.data;
+
+  const activePalette = NORDIC_YARNS.slice(0, Math.min(NORDIC_YARNS.length, numColors)).map(y => hexToRgb(y.hex));
+  const resultGrid = Array.from({ length: targetH }, () => Array(targetW).fill(null));
+
+  for (let y = 0; y < targetH; y++) {
+    for (let x = 0; x < targetW; x++) {
+      const idx = (y * targetW + x) * 4;
+      const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
+      if (a < 100) continue;
+      if (stripWhite && r > 238 && g > 238 && b > 238) continue;
+
+      const nearest = findNearestPaletteColor(r, g, b, activePalette);
+      resultGrid[y][x] = rgbToHex(nearest.r, nearest.g, nearest.b);
+
+      if (dither) {
+        const errR = r - nearest.r;
+        const errG = g - nearest.g;
+        const errB = b - nearest.b;
+        const distribute = (nx, ny, factor) => {
+          if (nx >= 0 && nx < targetW && ny >= 0 && ny < targetH) {
+            const nIdx = (ny * targetW + nx) * 4;
+            data[nIdx] = clamp255(data[nIdx] + errR * factor);
+            data[nIdx + 1] = clamp255(data[nIdx + 1] + errG * factor);
+            data[nIdx + 2] = clamp255(data[nIdx + 2] + errB * factor);
+          }
+        };
+        distribute(x + 1, y, 7 / 16);
+        distribute(x - 1, y + 1, 3 / 16);
+        distribute(x, y + 1, 5 / 16);
+        distribute(x + 1, y + 1, 1 / 16);
+      }
+    }
+  }
+
+  quantizedGridResult = resultGrid;
+
+  const pCanvas = document.getElementById('pixelatePreviewCanvas');
+  const scale = Math.max(2, Math.floor(150 / Math.max(targetW, targetH)));
+  pCanvas.width = targetW * scale;
+  pCanvas.height = targetH * scale;
+  const pctx = pCanvas.getContext('2d');
+  pctx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+
+  for (let y = 0; y < targetH; y++) {
+    for (let x = 0; x < targetW; x++) {
+      if (resultGrid[y][x]) {
+        pctx.fillStyle = resultGrid[y][x];
+        pctx.fillRect(x * scale, y * scale, scale, scale);
+      }
+    }
+  }
+}
+
+function applyPixelatedToLayer() {
+  if (!quantizedGridResult) return;
+  saveSnapshot();
+  const h = quantizedGridResult.length;
+  const w = quantizedGridResult[0].length;
+  const off = document.createElement('canvas');
+  const scale = 12;
+  off.width = w * scale;
+  off.height = h * scale;
+  const octx = off.getContext('2d');
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (quantizedGridResult[y][x]) {
+        octx.fillStyle = quantizedGridResult[y][x];
+        octx.fillRect(x * scale, y * scale, scale, scale);
+      }
+    }
+  }
+  const layer = {
+    id: uid(),
+    type: 'image',
+    name: 'Knit Patch Image',
+    img: off,
+    x: 0.5,
+    y: 0.5,
+    w: 165,
+    h: Math.round(165 * (h / w)),
+    rotation: 0,
+    flipX: false,
+    knitify: true
+  };
+  state.layers.push(layer);
+  state.selectedLayerId = layer.id;
+  updateLayersUI();
+  setTool('select');
+  render();
+  showToast('Added quantized knit patch layer');
+}
+
+function applyPixelatedToGrid() {
+  if (!quantizedGridResult) return;
+  saveSnapshot();
+  const h = quantizedGridResult.length;
+  const w = quantizedGridResult[0].length;
+  const startR = Math.max(0, Math.floor((state.gridRows - h) / 2));
+  const startC = Math.max(0, Math.floor((state.gridCols - w) / 2));
+  for (let y = 0; y < h && startR + y < state.gridRows; y++) {
+    for (let x = 0; x < w && startC + x < state.gridCols; x++) {
+      if (quantizedGridResult[y][x]) {
+        state.grid[startR + y][startC + x] = quantizedGridResult[y][x];
+      }
+    }
+  }
+  render();
+  showToast('Wove quantized image directly into stitch matrix');
+}
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+function rgbToHex(r, g, b) {
+  return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+}
+function clamp255(v) { return Math.max(0, Math.min(255, Math.round(v))); }
+function findNearestPaletteColor(r, g, b, palette) {
+  let best = palette[0], minDist = Infinity;
+  for (const p of palette) {
+    const d = (r - p.r) ** 2 + (g - p.g) ** 2 + (b - p.b) ** 2;
+    if (d < minDist) { minDist = d; best = p; }
+  }
+  return best;
+}
+
+// ============================================================================
+// 9. FLOATING LAYERS & PATCH STACK
+// ============================================================================
+function updateLayersUI() {
+  const list = document.getElementById('layersList');
+  const controls = document.getElementById('selectedLayerControls');
+  document.getElementById('layerCountBadge').textContent = state.layers.length;
+
+  if (state.layers.length === 0) {
+    list.innerHTML = '<p class="text-[11px] text-[#4A6580] py-6 text-center">No floating patches or lettering layers placed.</p>';
+    controls.classList.add('hidden');
+    return;
+  }
+
+  const sel = state.layers.find(l => l.id === state.selectedLayerId);
+  if (sel) {
+    controls.classList.remove('hidden');
+    document.getElementById('selectedLayerTitle').textContent = sel.name || sel.text || 'Layer';
+    document.getElementById('layerKnitifyCheck').checked = sel.knitify !== false;
+    document.getElementById('layerRotateSlider').value = sel.rotation || 0;
+  } else {
+    controls.classList.add('hidden');
+  }
+
+  list.innerHTML = '';
+  [...state.layers].reverse().forEach(layer => {
+    const isSel = layer.id === state.selectedLayerId;
+    const item = document.createElement('div');
+    item.className = `flex items-center justify-between px-2.5 py-2 text-xs cursor-pointer ledger-row ${
+      isSel ? 'bg-[#0F2942] text-[#FCFDFE] font-semibold' : 'bg-[#FCFDFE] text-[#0F2942] hover:bg-[#DFE7F0]'
+    }`;
+    item.onclick = () => {
+      state.selectedLayerId = layer.id;
+      setTool('select');
+      updateLayersUI();
+      render();
+    };
+
+    const tag = layer.type === 'text' ? 'TYPE' : 'PATCH';
+    item.innerHTML = `
+      <div class="flex items-center gap-2 truncate">
+        <span class="font-spec text-[9px] px-1 border ${isSel ? 'border-[#7FAAC9] text-[#7FAAC9]' : 'border-[#0F2942] text-[#1D5B96]'}">${tag}</span>
+        <span class="truncate">${escapeHtml(layer.name || layer.text || 'Graphic')}</span>
+      </div>
+      <span class="font-spec text-[10px]">${Math.round(layer.w)}px</span>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function moveSelectedLayer(dir) {
+  const idx = state.layers.findIndex(l => l.id === state.selectedLayerId);
+  if (idx === -1) return;
+  const target = idx + dir;
+  if (target < 0 || target >= state.layers.length) return;
+  saveSnapshot();
+  const [item] = state.layers.splice(idx, 1);
+  state.layers.splice(target, 0, item);
+  updateLayersUI();
+  render();
+}
+
+function duplicateSelectedLayer() {
+  const sel = state.layers.find(l => l.id === state.selectedLayerId);
+  if (!sel) return;
+  saveSnapshot();
+  const copy = {
+    ...sel,
+    id: uid(),
+    name: (sel.name || 'Layer') + ' Copy',
+    x: Math.min(0.9, sel.x + 0.05),
+    y: Math.min(0.9, sel.y + 0.05)
+  };
+  state.layers.push(copy);
+  state.selectedLayerId = copy.id;
+  updateLayersUI();
+  render();
+  showToast('Duplicated layer');
+}
+
+function deleteSelectedLayer() {
+  const idx = state.layers.findIndex(l => l.id === state.selectedLayerId);
+  if (idx === -1) return;
+  saveSnapshot();
+  state.layers.splice(idx, 1);
+  state.selectedLayerId = state.layers.length ? state.layers[state.layers.length - 1].id : null;
+  updateLayersUI();
+  render();
+}
+
+function toggleLayerKnitify(checked) {
+  const sel = state.layers.find(l => l.id === state.selectedLayerId);
+  if (!sel) return;
+  sel.knitify = checked;
+  render();
+}
+
+function rotateSelectedLayer(deg) {
+  const sel = state.layers.find(l => l.id === state.selectedLayerId);
+  if (!sel) return;
+  sel.rotation = parseInt(deg, 10);
+  render();
+}
+
+// ============================================================================
+// 10. AUTHENTIC V-STITCH KNIT RENDERING ENGINE & SWEATER SILHOUETTE
+// ============================================================================
+function setViewMode(mode) {
+  state.viewMode = mode;
+  const sBtn = document.getElementById('modeSweaterBtn');
+  const fBtn = document.getElementById('modeFlatBtn');
+  if (mode === 'sweater') {
+    sBtn.className = 'px-3.5 py-1.5 text-xs font-semibold flex items-center gap-2 bg-[#0F2942] text-[#FCFDFE] cursor-pointer';
+    fBtn.className = 'px-3.5 py-1.5 text-xs font-semibold flex items-center gap-2 text-[#0F2942] hover:bg-[#DFE7F0] border-l border-[#0F2942] cursor-pointer';
+  } else {
+    fBtn.className = 'px-3.5 py-1.5 text-xs font-semibold flex items-center gap-2 bg-[#0F2942] text-[#FCFDFE] border-l border-[#0F2942] cursor-pointer';
+    sBtn.className = 'px-3.5 py-1.5 text-xs font-semibold flex items-center gap-2 text-[#0F2942] hover:bg-[#DFE7F0] cursor-pointer';
+  }
+  render();
+}
+
+function setKnitTexture(mode) {
+  state.knitTexture = mode;
+  stitchPatternCache = null;
+  document.querySelectorAll('.tex-btn').forEach(b => {
+    b.className = 'tex-btn py-1 text-[11px] text-[#0F2942] cursor-pointer' + (b.id === 'tex-subtle' ? ' border-x border-[#0F2942]' : '');
+  });
+  const active = document.getElementById('tex-' + mode);
+  if (active) {
+    active.className = 'tex-btn py-1 text-[11px] bg-[#0F2942] text-[#FCFDFE] font-semibold cursor-pointer' + (mode === 'subtle' ? ' border-x border-[#0F2942]' : '');
+  }
+  const labels = { off: 'FLAT INK', subtle: 'FINE KNIT', chunky: 'CHUNKY V' };
+  document.getElementById('knitTextureBadge').textContent = labels[mode];
+  render();
+}
+
+function adjustZoom(delta) {
+  state.zoomMode = 'manual';
+  state.zoom = Math.max(0.75, Math.min(2.0, +(state.zoom + delta).toFixed(2)));
+  syncZoomControls();
+  fitCanvasToStage();
+}
+
+function setZoomPercent(pct) {
+  state.zoomMode = 'manual';
+  state.zoom = Math.max(0.75, Math.min(2.0, parseInt(pct, 10) / 100));
+  syncZoomControls();
+  fitCanvasToStage();
+}
+
+function setZoomFit() {
+  state.zoomMode = 'fit';
+  state.zoom = 1.0;
+  syncZoomControls();
+  fitCanvasToStage();
+}
+
+function syncZoomControls() {
+  const pct = Math.round(state.zoom * 100);
+  const btn = document.getElementById('zoomFitBtn');
+  const slider = document.getElementById('zoomRangeSlider');
+  if (slider) slider.value = pct;
+  if (btn) {
+    if (state.zoomMode === 'fit') {
+      btn.textContent = 'FIT (100%)';
+      btn.className = 'px-2.5 py-0.5 bg-[#0F2942] text-[#FCFDFE] font-spec text-[11px] font-semibold border-x border-[#0F2942] cursor-pointer';
+    } else {
+      btn.textContent = `${pct}% [FIT]`;
+      btn.className = 'px-2.5 py-0.5 bg-[#1D5B96] text-[#FCFDFE] font-spec text-[11px] font-semibold border-x border-[#0F2942] cursor-pointer';
+    }
+  }
+}
+
+function fitCanvasToStage() {
+  const viewport = document.getElementById('canvasViewport');
+  if (!viewport) return;
+  const availW = Math.max(300, viewport.clientWidth - 20);
+  const availH = Math.max(260, viewport.clientHeight - 20);
+
+  // Maintain crisp 1200x900 (4:3) logical resolution for sharp stitch rendering
+  if (canvas.width !== 1200 || canvas.height !== 900) {
+    canvas.width = 1200;
+    canvas.height = 900;
+  }
+
+  // Fit 4:3 frame seamlessly to fill available stage height & width
+  const aspect = 1200 / 900;
+  let baseDisplayW = availW;
+  let baseDisplayH = availW / aspect;
+  if (baseDisplayH > availH) {
+    baseDisplayH = availH;
+    baseDisplayW = availH * aspect;
+  }
+
+  const finalW = Math.round(baseDisplayW * state.zoom);
+  const finalH = Math.round(baseDisplayH * state.zoom);
+
+  canvas.style.width = finalW + 'px';
+  canvas.style.height = finalH + 'px';
+
+  // Center when fitted, allow top-left scroll anchoring when zoomed > 100%
+  if (finalW > availW || finalH > availH) {
+    viewport.classList.remove('items-center', 'justify-center');
+    viewport.classList.add('items-start', 'justify-start');
+  } else {
+    viewport.classList.add('items-center', 'justify-center');
+    viewport.classList.remove('items-start', 'justify-start');
+  }
+
+  render();
+}
+
+/**
+ * Generates an authentic V-shaped knit stitch (\ /) tile pattern with
+ * yarn fiber highlight and inter-column wale shadow.
+ */
+function getKnitStitchPattern(targetCtx, cellW, cellH, intensity) {
+  if (intensity === 'off') return null;
+  const w = Math.max(6, Math.round(cellW));
+  const h = Math.max(6, Math.round(cellH));
+  const key = `${intensity}_${w}_${h}`;
+  if (stitchPatternCache && stitchPatternKey === key) {
+    return stitchPatternCache;
+  }
+
+  const pCanvas = document.createElement('canvas');
+  pCanvas.width = w;
+  pCanvas.height = h;
+  const pctx = pCanvas.getContext('2d');
+
+  const darkAlpha = intensity === 'chunky' ? 0.34 : 0.16;
+  const lightAlpha = intensity === 'chunky' ? 0.24 : 0.10;
+
+  // Vertical inter-stitch wale furrow shadow
+  pctx.strokeStyle = `rgba(10, 20, 35, ${darkAlpha})`;
+  pctx.lineWidth = Math.max(1, w * 0.13);
+  pctx.beginPath();
+  pctx.moveTo(0, 0);
+  pctx.lineTo(0, h);
+  pctx.moveTo(w * 0.5, h * 0.85);
+  pctx.lineTo(w * 0.5, h);
+  pctx.stroke();
+
+  // V-stitch outer shadow legs (\ /)
+  pctx.beginPath();
+  pctx.moveTo(w * 0.12, h * 0.12);
+  pctx.lineTo(w * 0.5, h * 0.90);
+  pctx.lineTo(w * 0.88, h * 0.12);
+  pctx.stroke();
+
+  // Plump wool fiber highlight along left and right stitch loops
+  pctx.strokeStyle = `rgba(252, 253, 254, ${lightAlpha})`;
+  pctx.lineWidth = Math.max(1, w * 0.12);
+  pctx.beginPath();
+  pctx.moveTo(w * 0.26, h * 0.18);
+  pctx.lineTo(w * 0.46, h * 0.72);
+  pctx.moveTo(w * 0.74, h * 0.18);
+  pctx.lineTo(w * 0.54, h * 0.72);
+  pctx.stroke();
+
+  stitchPatternCache = targetCtx.createPattern(pCanvas, 'repeat');
+  stitchPatternKey = key;
+  return stitchPatternCache;
+}
+
+function getDesignBounds(W, H) {
+  if (state.viewMode === 'flat') {
+    const padX = W * 0.04;
+    const padY = H * 0.04;
+    return { x: padX, y: padY, w: W - padX * 2, h: H - padY * 2 };
+  }
+  // Tightly framed torso projection inside 1200x900 logical space:
+  // bodyX = 310 (310/1200), bodyW = 580 (580/1200), topY = 108 (108/900), gridH = 684 (684/900 -> y=792)
+  return {
+    x: W * (310 / 1200),
+    y: H * (108 / 900),
+    w: W * (580 / 1200),
+    h: H * (684 / 900)
+  };
+}
+
+function traceSweaterPath(c, W, H) {
+  // Enlarged pullover silhouette filling ~90% of the 1200x900 drafting frame
+  const sx = W / 1200;
+  const sy = H / 900;
+  c.beginPath();
+  c.moveTo(492 * sx, 64 * sy);
+  c.quadraticCurveTo(600 * sx, 148 * sy, 708 * sx, 64 * sy);
+  c.lineTo(890 * sx, 82 * sy);
+  c.lineTo(1142 * sx, 665 * sy);
+  c.lineTo(1022 * sx, 710 * sy);
+  c.lineTo(890 * sx, 330 * sy);
+  c.lineTo(890 * sx, 852 * sy);
+  c.lineTo(310 * sx, 852 * sy);
+  c.lineTo(310 * sx, 330 * sy);
+  c.lineTo(178 * sx, 710 * sy);
+  c.lineTo(58 * sx, 665 * sy);
+  c.lineTo(310 * sx, 82 * sy);
+  c.closePath();
+}
+
+function render(customCtx = ctx, customW = canvas.width, customH = canvas.height, isExport = false, transparentBg = false) {
+  const W = customW;
+  const H = customH;
+  customCtx.save();
+  customCtx.clearRect(0, 0, W, H);
+
+  const bounds = getDesignBounds(W, H);
+  const cellW = bounds.w / state.gridCols;
+  const cellH = bounds.h / state.gridRows;
+
+  if (state.viewMode === 'sweater') {
+    customCtx.save();
+    traceSweaterPath(customCtx, W, H);
+    customCtx.clip();
+
+    customCtx.fillStyle = state.bodyColor;
+    customCtx.fillRect(0, 0, W, H);
+
+    // Dynamically mirror chest Fair Isle bands onto both sleeves across full span
+    renderGridOntoRegion(customCtx, {
+      x: W * (48 / 1200),
+      y: bounds.y,
+      w: W * (1104 / 1200),
+      h: bounds.h
+    }, true, W);
+  } else {
+    if (!transparentBg) {
+      customCtx.fillStyle = state.bodyColor;
+      customCtx.fillRect(bounds.x, bounds.y, bounds.w, bounds.h);
+    }
+  }
+
+  // Main Torso / Print Matrix
+  renderGridOntoRegion(customCtx, bounds, false, W);
+
+  // Live Ghost Preview when Stamp Tool is active
+  if (!isExport && state.tool === 'stamp' && state.activePixelStamp && state.hoverCell && state.hoverCell.inside) {
+    renderStampGhostPreview(customCtx, bounds, cellW, cellH, state.activePixelStamp, state.hoverCell.row, state.hoverCell.col);
+  }
+
+  // Subtle Stitch Matrix Grid Lines
+  if (state.showGrid && !isExport) {
+    customCtx.strokeStyle = 'rgba(159, 197, 229, 0.16)';
+    customCtx.lineWidth = 1;
+    customCtx.beginPath();
+    for (let c = 0; c <= state.gridCols; c++) {
+      const gx = bounds.x + c * cellW;
+      customCtx.moveTo(gx, bounds.y);
+      customCtx.lineTo(gx, bounds.y + bounds.h);
+    }
+    for (let r = 0; r <= state.gridRows; r++) {
+      const gy = bounds.y + r * cellH;
+      customCtx.moveTo(bounds.x, gy);
+      customCtx.lineTo(bounds.x + bounds.w, gy);
+    }
+    customCtx.stroke();
+  }
+
+  // Render Floating Patches, Uploaded Graphics & Sweater Typography
+  renderLayers(customCtx, bounds, cellW, cellH, isExport);
+
+  // V-Stitch Knit Texture Overlay across yarn
+  if (state.knitTexture !== 'off' && !transparentBg) {
+    const stitchPat = getKnitStitchPattern(customCtx, cellW, cellH, state.knitTexture);
+    if (stitchPat) {
+      customCtx.fillStyle = stitchPat;
+      if (state.viewMode === 'sweater') {
+        customCtx.fillRect(0, 0, W, H);
+      } else {
+        customCtx.fillRect(bounds.x, bounds.y, bounds.w, bounds.h);
+      }
+    }
+  }
+
+  if (state.viewMode === 'sweater') {
+    drawSweaterConstructionDetails(customCtx, W, H);
+    customCtx.restore(); // End garment silhouette clip
+  }
+
+  // Print Bleed & Trim Guides (excluded cleanly on export)
+  if (state.showGuides && !isExport) {
+    customCtx.save();
+    customCtx.strokeStyle = '#1D5B96';
+    customCtx.setLineDash([4, 4]);
+    customCtx.lineWidth = 1.5;
+    customCtx.strokeRect(bounds.x, bounds.y, bounds.w, bounds.h);
+    customCtx.restore();
+  }
+
+  customCtx.restore();
+}
+
+function renderStampGhostPreview(c, bounds, cellW, cellH, stamp, centerR, centerC) {
+  const rows = stamp.grid.length;
+  const cols = stamp.grid[0].length;
+  const startR = centerR - Math.floor(rows / 2);
+  const startC = centerC - Math.floor(cols / 2);
+
+  c.save();
+  c.globalAlpha = 0.72;
+  for (let r = 0; r < rows; r++) {
+    for (let col = 0; col < cols; col++) {
+      const ch = stamp.grid[r][col];
+      if (ch !== '.' && stamp.colors[ch]) {
+        const tr = startR + r;
+        const tc = startC + col;
+        if (tr >= 0 && tr < state.gridRows && tc >= 0 && tc < state.gridCols) {
+          c.fillStyle = stamp.colors[ch];
+          c.fillRect(bounds.x + tc * cellW, bounds.y + tr * cellH, Math.ceil(cellW), Math.ceil(cellH));
+        }
+      }
+    }
+  }
+  c.globalAlpha = 1;
+  c.strokeStyle = '#9EC5E5';
+  c.lineWidth = 1.5;
+  c.strokeRect(bounds.x + startC * cellW, bounds.y + startR * cellH, cols * cellW, rows * cellH);
+  c.restore();
+}
+
+function renderGridOntoRegion(c, rect, sleevesOnly, totalW) {
+  const cw = rect.w / state.gridCols;
+  const ch = rect.h / state.gridRows;
+  const torsoLeft = totalW * (308 / 1200);
+  const torsoRight = totalW * (892 / 1200);
+  for (let r = 0; r < state.gridRows; r++) {
+    for (let col = 0; col < state.gridCols; col++) {
+      const color = state.grid[r][col];
+      if (!color) continue;
+      const px = rect.x + col * cw;
+      const py = rect.y + r * ch;
+      if (sleevesOnly && px > torsoLeft && px < torsoRight) continue;
+      c.fillStyle = color;
+      c.fillRect(px, py, Math.ceil(cw), Math.ceil(ch));
+    }
+  }
+}
+
+function drawSweaterConstructionDetails(c, W, H) {
+  const sx = W / 1200;
+  const sy = H / 900;
+
+  // Raglan Shoulder Knit Seams
+  c.save();
+  c.strokeStyle = 'rgba(15, 41, 66, 0.45)';
+  c.setLineDash([5 * sx, 4 * sy]);
+  c.lineWidth = 1.75 * sx;
+  c.beginPath();
+  c.moveTo(486 * sx, 72 * sy);
+  c.lineTo(310 * sx, 330 * sy);
+  c.moveTo(714 * sx, 72 * sy);
+  c.lineTo(890 * sx, 330 * sy);
+  c.stroke();
+  c.restore();
+
+  // Bottom Ribbed Waistband (y = 792 down to y = 852)
+  c.fillStyle = state.trimColor;
+  c.fillRect(306 * sx, 792 * sy, 588 * sx, 62 * sy);
+  drawRibLines(c, 310 * sx, 792 * sy, 580 * sx, 60 * sy, 52);
+
+  // Left Sleeve Ribbed Cuff (x = 58..178, y = 665..710)
+  c.save();
+  c.translate(126 * sx, 672 * sy);
+  c.rotate(0.35);
+  c.fillStyle = state.trimColor;
+  c.fillRect(-74 * sx, -24 * sy, 148 * sx, 48 * sy);
+  drawRibLines(c, -66 * sx, -24 * sy, 132 * sx, 48 * sy, 14);
+  c.restore();
+
+  // Right Sleeve Ribbed Cuff (x = 1022..1142, y = 665..710)
+  c.save();
+  c.translate(1074 * sx, 672 * sy);
+  c.rotate(-0.35);
+  c.fillStyle = state.trimColor;
+  c.fillRect(-74 * sx, -24 * sy, 148 * sx, 48 * sy);
+  drawRibLines(c, -66 * sx, -24 * sy, 132 * sx, 48 * sy, 14);
+  c.restore();
+
+  // Crewneck Ribbed Collar (dips to y = 148)
+  c.save();
+  c.strokeStyle = state.trimColor;
+  c.lineWidth = 34 * sy;
+  c.beginPath();
+  c.moveTo(476 * sx, 60 * sy);
+  c.quadraticCurveTo(600 * sx, 166 * sy, 724 * sx, 60 * sy);
+  c.stroke();
+
+  c.fillStyle = '#0B1D30';
+  c.beginPath();
+  c.moveTo(494 * sx, 56 * sy);
+  c.quadraticCurveTo(600 * sx, 142 * sy, 706 * sx, 56 * sy);
+  c.closePath();
+  c.fill();
+
+  // Woven Nordic Neck Label
+  c.fillStyle = '#FCFDFE';
+  c.fillRect(568 * sx, 74 * sy, 64 * sx, 24 * sy);
+  c.fillStyle = '#1D5B96';
+  c.fillRect(576 * sx, 81 * sy, 48 * sx, 9 * sy);
+  c.restore();
+
+  // Crisp Garment Outline
+  c.save();
+  traceSweaterPath(c, W, H);
+  c.strokeStyle = '#0F2942';
+  c.lineWidth = 2.25 * sx;
+  c.stroke();
+  c.restore();
+}
+
+function drawRibLines(c, x, y, w, h, count) {
+  c.strokeStyle = 'rgba(11, 29, 48, 0.38)';
+  c.lineWidth = 1.2;
+  c.beginPath();
+  for (let i = 0; i <= count; i++) {
+    const rx = x + (w / count) * i;
+    c.moveTo(rx, y);
+    c.lineTo(rx, y + h);
+  }
+  c.stroke();
+}
+
+function renderLayers(c, bounds, cellW, cellH, isExport) {
+  const scaleFactor = bounds.w / 464;
+
+  state.layers.forEach(layer => {
+    const cx = bounds.x + layer.x * bounds.w;
+    const cy = bounds.y + layer.y * bounds.h;
+    const lw = layer.w * scaleFactor;
+    const lh = layer.h * scaleFactor;
+
+    c.save();
+    c.translate(cx, cy);
+    c.rotate(((layer.rotation || 0) * Math.PI) / 180);
+    if (layer.flipX) c.scale(-1, 1);
+
+    if (layer.type === 'image' && layer.img) {
+      c.imageSmoothingEnabled = false;
+      c.drawImage(layer.img, -lw / 2, -lh / 2, lw, lh);
+    } else if (layer.type === 'text') {
+      renderStyledSweaterText(c, layer, lw, lh);
+    }
+
+    if (layer.knitify && state.knitTexture !== 'off') {
+      const pat = getKnitStitchPattern(c, cellW, cellH, state.knitTexture);
+      if (pat) {
+        c.fillStyle = pat;
+        c.fillRect(-lw / 2, -lh / 2, lw, lh);
+      }
+    }
+
+    if (!isExport && layer.id === state.selectedLayerId) {
+      if (layer.flipX) c.scale(-1, 1);
+      c.strokeStyle = '#9EC5E5';
+      c.lineWidth = 2;
+      c.strokeRect(-lw / 2 - 4, -lh / 2 - 4, lw + 8, lh + 8);
+
+      // Sharp Square Resize Handle
+      c.fillStyle = '#1D5B96';
+      c.strokeStyle = '#FCFDFE';
+      c.lineWidth = 1.5;
+      c.fillRect(lw / 2 - 1, lh / 2 - 1, 10, 10);
+      c.strokeRect(lw / 2 - 1, lh / 2 - 1, 10, 10);
+    }
+
+    c.restore();
+  });
+}
+
+function renderStyledSweaterText(c, layer, lw, lh) {
+  if (layer.useBanner) {
+    c.fillStyle = layer.bannerColor || '#1D5B96';
+    c.fillRect(-lw / 2 - 6, -lh / 2 - 4, lw + 12, lh + 8);
+    c.strokeStyle = '#FCFDFE';
+    c.lineWidth = 1.5;
+    c.strokeRect(-lw / 2 - 4, -lh / 2 - 2, lw + 8, lh + 4);
+  }
+
+  const fontSize = Math.max(12, Math.round(lh * 0.72));
+  c.font = `bold ${fontSize}px ${layer.font}`;
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+
+  const chars = layer.text.split('');
+  const curveAmt = (layer.curve || 0) * 0.8;
+
+  if (Math.abs(curveAmt) < 2) {
+    if (layer.useOutline) {
+      c.strokeStyle = layer.outline || '#0F2942';
+      c.lineWidth = Math.max(3, fontSize * 0.16);
+      c.lineJoin = 'miter';
+      c.strokeText(layer.text, 0, 0, lw);
+    }
+    c.fillStyle = layer.color;
+    c.fillText(layer.text, 0, 0, lw);
+  } else {
+    const totalW = Math.min(lw, c.measureText(layer.text).width);
+    chars.forEach((ch, idx) => {
+      const t = (idx / Math.max(1, chars.length - 1)) * 2 - 1;
+      const xPos = t * (totalW / 2);
+      const yPos = (t * t) * curveAmt - curveAmt * 0.5;
+      c.save();
+      c.translate(xPos, yPos);
+      c.rotate(t * (curveAmt * 0.012));
+      if (layer.useOutline) {
+        c.strokeStyle = layer.outline || '#0F2942';
+        c.lineWidth = Math.max(3, fontSize * 0.16);
+        c.strokeText(ch, 0, 0);
+      }
+      c.fillStyle = layer.color;
+      c.fillText(ch, 0, 0);
+      c.restore();
+    });
+  }
+}
+
+// ============================================================================
+// 11. POINTER & TOUCH EVENTS
+// ============================================================================
+function getCanvasCoords(e) {
+  const rect = canvas.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return {
+    x: ((clientX - rect.left) / rect.width) * canvas.width,
+    y: ((clientY - rect.top) / rect.height) * canvas.height
+  };
+}
+
+function pointToGridCell(pt) {
+  const bounds = getDesignBounds(canvas.width, canvas.height);
+  const col = Math.floor(((pt.x - bounds.x) / bounds.w) * state.gridCols);
+  const row = Math.floor(((pt.y - bounds.y) / bounds.h) * state.gridRows);
+  return { row, col, inside: row >= 0 && row < state.gridRows && col >= 0 && col < state.gridCols };
+}
+
+function hitTestLayer(pt) {
+  const bounds = getDesignBounds(canvas.width, canvas.height);
+  const scaleFactor = bounds.w / 464;
+
+  if (state.selectedLayerId) {
+    const sel = state.layers.find(l => l.id === state.selectedLayerId);
+    if (sel) {
+      const cx = bounds.x + sel.x * bounds.w;
+      const cy = bounds.y + sel.y * bounds.h;
+      const lw = sel.w * scaleFactor;
+      const lh = sel.h * scaleFactor;
+      const hx = cx + lw / 2 + 4;
+      const hy = cy + lh / 2 + 4;
+      if (Math.hypot(pt.x - hx, pt.y - hy) <= 16) {
+        return { layer: sel, mode: 'resize' };
+      }
+    }
+  }
+
+  for (let i = state.layers.length - 1; i >= 0; i--) {
+    const l = state.layers[i];
+    const cx = bounds.x + l.x * bounds.w;
+    const cy = bounds.y + l.y * bounds.h;
+    const lw = l.w * scaleFactor;
+    const lh = l.h * scaleFactor;
+    if (Math.abs(pt.x - cx) <= lw / 2 + 8 && Math.abs(pt.y - cy) <= lh / 2 + 8) {
+      return { layer: l, mode: 'move' };
+    }
+  }
+  return null;
+}
+
+function setupCanvasEvents() {
+  const onDown = (e) => {
+    if (e.cancelable) e.preventDefault();
+    const pt = getCanvasCoords(e);
+    const cell = pointToGridCell(pt);
+
+    const hit = hitTestLayer(pt);
+    if (hit && (state.tool === 'select' || hit.mode === 'resize')) {
+      saveSnapshot();
+      state.selectedLayerId = hit.layer.id;
+      state.dragMode = hit.mode;
+      state.dragStart = pt;
+      state.dragLayerOrig = { ...hit.layer };
+      updateLayersUI();
+      render();
+      return;
+    }
+
+    if (state.tool === 'select') {
+      state.selectedLayerId = null;
+      updateLayersUI();
+      render();
+      return;
+    }
+
+    if (!cell.inside) return;
+
+    if (state.tool === 'eyedropper') {
+      const picked = state.grid[cell.row][cell.col] || state.bodyColor;
+      setActiveColor(picked);
+      showToast(`Sampled yarn color ${picked.toUpperCase()}`);
+      return;
+    }
+
+    saveSnapshot();
+    state.isDrawing = true;
+
+    if (state.tool === 'stamp' && state.activePixelStamp) {
+      stampPixelGridAt(state.activePixelStamp, cell.row, cell.col);
+      showToast(`Stamped "${state.activePixelStamp.name}"`);
+    } else if (state.tool === 'pencil') {
+      applyBrushWithSymmetry(cell.row, cell.col, state.activeColor);
+    } else if (state.tool === 'eraser') {
+      applyBrushWithSymmetry(cell.row, cell.col, null);
+    } else if (state.tool === 'bucket') {
+      floodFillGrid(cell.row, cell.col, state.activeColor);
+    } else if (state.tool === 'band') {
+      fillRowBand(cell.row, cell.row, state.activeColor);
+    } else if (state.tool === 'borderStamp' && state.activeBorderStamp) {
+      weaveBorderAtRow(cell.row, state.activeBorderStamp, state.activeColor);
+      setTool('pencil');
+    } else if (state.tool === 'line' || state.tool === 'rect') {
+      state.lineStartCell = cell;
+    }
+    render();
+  };
+
+  const onMove = (e) => {
+    const pt = getCanvasCoords(e);
+    const cell = pointToGridCell(pt);
+    state.hoverCell = cell;
+
+    if (cell.inside) {
+      document.getElementById('cursorCoords').textContent = `STITCH: ${String(cell.col + 1).padStart(2, '0')}, ${String(cell.row + 1).padStart(2, '0')}`;
+    }
+
+    if (state.dragMode && state.selectedLayerId) {
+      const sel = state.layers.find(l => l.id === state.selectedLayerId);
+      const bounds = getDesignBounds(canvas.width, canvas.height);
+      const scaleFactor = bounds.w / 464;
+      if (sel && state.dragMode === 'move') {
+        sel.x = Math.max(0.05, Math.min(0.95, state.dragLayerOrig.x + (pt.x - state.dragStart.x) / bounds.w));
+        sel.y = Math.max(0.05, Math.min(0.95, state.dragLayerOrig.y + (pt.y - state.dragStart.y) / bounds.h));
+      } else if (sel && state.dragMode === 'resize') {
+        const dx = (pt.x - state.dragStart.x) / scaleFactor;
+        const ratio = state.dragLayerOrig.h / Math.max(1, state.dragLayerOrig.w);
+        sel.w = Math.max(32, state.dragLayerOrig.w + dx * 2);
+        sel.h = Math.max(20, sel.w * ratio);
+      }
+      render();
+      return;
+    }
+
+    if (state.tool === 'stamp' && state.activePixelStamp) {
+      render();
+      return;
+    }
+
+    if (!state.isDrawing || !cell.inside) return;
+
+    if (state.tool === 'pencil') {
+      applyBrushWithSymmetry(cell.row, cell.col, state.activeColor);
+      render();
+    } else if (state.tool === 'eraser') {
+      applyBrushWithSymmetry(cell.row, cell.col, null);
+      render();
+    }
+  };
+
+  const onUp = (e) => {
+    if (state.isDrawing && state.lineStartCell) {
+      const pt = getCanvasCoords(e.changedTouches ? { touches: e.changedTouches } : e);
+      const endCell = pointToGridCell(pt);
+      if (endCell.inside) {
+        if (state.tool === 'line') {
+          drawGridLine(state.lineStartCell.row, state.lineStartCell.col, endCell.row, endCell.col, state.activeColor);
+        } else if (state.tool === 'rect') {
+          drawGridRect(state.lineStartCell.row, state.lineStartCell.col, endCell.row, endCell.col, state.activeColor);
+        }
+      }
+      state.lineStartCell = null;
+      render();
+    }
+    state.isDrawing = false;
+    state.dragMode = null;
+  };
+
+  canvas.addEventListener('mousedown', onDown);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+  canvas.addEventListener('mouseleave', () => {
+    state.hoverCell = null;
+    if (state.tool === 'stamp') render();
+  });
+
+  canvas.addEventListener('touchstart', onDown, { passive: false });
+  window.addEventListener('touchmove', onMove, { passive: false });
+  window.addEventListener('touchend', onUp);
+
+  // Ctrl/Cmd + Scroll Wheel Zoom inside Drafting Stage
+  const viewport = document.getElementById('canvasViewport');
+  if (viewport) {
+    viewport.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        adjustZoom(e.deltaY < 0 ? 0.1 : -0.1);
+      }
+    }, { passive: false });
+  }
+}
+
+// ============================================================================
+// 12. EXPORT PIPELINE (3600x2700 PRINT PNG, 2400x2400 MOCKUP, PATTERN CHART)
+// ============================================================================
+function openExportModal() {
+  const modal = document.getElementById('exportModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeExportModal() {
+  const modal = document.getElementById('exportModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function exportHighResPrint(transparentBg) {
+  const box = document.getElementById('exportProgressBox');
+  const fill = document.getElementById('exportProgressFill');
+  box.classList.remove('hidden');
+  fill.style.width = '45%';
+
+  setTimeout(() => {
+    const expCanvas = document.createElement('canvas');
+    expCanvas.width = 3600;
+    expCanvas.height = 2700;
+    const ectx = expCanvas.getContext('2d');
+
+    const prevMode = state.viewMode;
+    state.viewMode = 'flat';
+    ectx.save();
+    if (!transparentBg) {
+      ectx.fillStyle = state.bodyColor;
+      ectx.fillRect(0, 0, 3600, 2700);
+    }
+    const fullBounds = { x: 0, y: 0, w: 3600, h: 2700 };
+    const cellW = 3600 / state.gridCols;
+    const cellH = 2700 / state.gridRows;
+
+    renderGridOntoRegion(ectx, fullBounds, false, 3600);
+    renderLayers(ectx, fullBounds, cellW, cellH, true);
+
+    if (state.knitTexture !== 'off' && !transparentBg) {
+      const pat = getKnitStitchPattern(ectx, cellW, cellH, state.knitTexture);
+      if (pat) {
+        ectx.fillStyle = pat;
+        ectx.fillRect(0, 0, 3600, 2700);
+      }
+    }
+    ectx.restore();
+    state.viewMode = prevMode;
+
+    fill.style.width = '100%';
+    triggerDownload(
+      expCanvas.toDataURL('image/png'),
+      transparentBg ? 'knitforge-transparent-3600x2700.png' : 'knitforge-print-flat-3600x2700.png'
+    );
+    setTimeout(() => box.classList.add('hidden'), 350);
+    showToast('Exported 3600 × 2700 px print file');
+  }, 50);
+}
+
+function exportMockupPNG() {
+  const expCanvas = document.createElement('canvas');
+  expCanvas.width = 2400;
+  expCanvas.height = 2400;
+  const ectx = expCanvas.getContext('2d');
+
+  // Framed Snow Parchment Background
+  ectx.fillStyle = '#F6F8FA';
+  ectx.fillRect(0, 0, 2400, 2400);
+  ectx.strokeStyle = '#0F2942';
+  ectx.lineWidth = 6;
+  ectx.strokeRect(48, 48, 2304, 2304);
+
+  // render() clears its own drawing area, so draw the sweater on a separate
+  // canvas first and then place it on the parchment (keeps the background solid)
+  const sweaterLayer = document.createElement('canvas');
+  sweaterLayer.width = 2400;
+  sweaterLayer.height = 1885;
+  const prevMode = state.viewMode;
+  state.viewMode = 'sweater';
+  render(sweaterLayer.getContext('2d'), 2400, 1885, true, false);
+  state.viewMode = prevMode;
+  ectx.drawImage(sweaterLayer, 0, 240);
+
+  triggerDownload(expCanvas.toDataURL('image/png'), 'knitforge-sweater-mockup-2400x2400.png');
+  showToast('Exported 2400 × 2400 px sweater mockup');
+}
+
+function exportPatternChartPNG() {
+  const cellSize = 24;
+  const margin = 80;
+  const w = state.gridCols * cellSize + margin * 2;
+  const h = state.gridRows * cellSize + margin * 2;
+  const cCanvas = document.createElement('canvas');
+  cCanvas.width = w;
+  cCanvas.height = h;
+  const cctx = cCanvas.getContext('2d');
+
+  cctx.fillStyle = '#FCFDFE';
+  cctx.fillRect(0, 0, w, h);
+
+  // Fill matrix cells
+  for (let r = 0; r < state.gridRows; r++) {
+    for (let col = 0; col < state.gridCols; col++) {
+      cctx.fillStyle = state.grid[r][col] || state.bodyColor;
+      cctx.fillRect(margin + col * cellSize, margin + r * cellSize, cellSize, cellSize);
+    }
+  }
+
+  // Grid & 10-stitch bold ledger lines
+  for (let col = 0; col <= state.gridCols; col++) {
+    cctx.strokeStyle = col % 10 === 0 ? '#0F2942' : 'rgba(15,41,66,0.22)';
+    cctx.lineWidth = col % 10 === 0 ? 2 : 1;
+    cctx.beginPath();
+    cctx.moveTo(margin + col * cellSize, margin);
+    cctx.lineTo(margin + col * cellSize, margin + state.gridRows * cellSize);
+    cctx.stroke();
+  }
+  for (let r = 0; r <= state.gridRows; r++) {
+    cctx.strokeStyle = r % 10 === 0 ? '#0F2942' : 'rgba(15,41,66,0.22)';
+    cctx.lineWidth = r % 10 === 0 ? 2 : 1;
+    cctx.beginPath();
+    cctx.moveTo(margin, margin + r * cellSize);
+    cctx.lineTo(margin + state.gridCols * cellSize, margin + r * cellSize);
+    cctx.stroke();
+  }
+
+  cctx.fillStyle = '#0F2942';
+  cctx.font = 'bold 16px monospace';
+  cctx.fillText(`KNITFORGE STITCH CHART (${state.gridCols} x ${state.gridRows})`, margin, 48);
+
+  triggerDownload(cCanvas.toDataURL('image/png'), 'knitforge-stitch-chart.png');
+  showToast('Exported stitch pattern chart PNG');
+}
+
+function saveProjectJSON() {
+  const payload = {
+    version: '2.0',
+    bodyColor: state.bodyColor,
+    trimColor: state.trimColor,
+    knitTexture: state.knitTexture,
+    gridCols: state.gridCols,
+    gridRows: state.gridRows,
+    grid: state.grid,
+    layers: state.layers.map(l => {
+      if (l.type === 'image' && l.img) {
+        const tmp = document.createElement('canvas');
+        tmp.width = l.img.width;
+        tmp.height = l.img.height;
+        tmp.getContext('2d').drawImage(l.img, 0, 0);
+        return { ...l, img: undefined, imgDataUrl: tmp.toDataURL('image/png') };
+      }
+      return l;
+    })
+  };
+  const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+  triggerDownload(URL.createObjectURL(blob), 'winter-knit-pattern.knitforge.json');
+  showToast('Saved editable .knitforge.json file');
+}
+
+function loadProjectJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      saveSnapshot();
+      state.bodyColor = data.bodyColor || '#0F2942';
+      state.trimColor = data.trimColor || '#1D5B96';
+      state.knitTexture = data.knitTexture || 'chunky';
+      state.gridCols = data.gridCols || 64;
+      state.gridRows = data.gridRows || 48;
+      state.grid = data.grid || [];
+      syncColorPickers();
+      setKnitTexture(state.knitTexture);
+
+      state.layers = [];
+      (data.layers || []).forEach(l => {
+        if (l.type === 'image' && l.imgDataUrl) {
+          const img = new Image();
+          img.onload = () => { render(); };
+          img.src = l.imgDataUrl;
+          state.layers.push({ ...l, img });
+        } else {
+          state.layers.push(l);
+        }
+      });
+      updateLayersUI();
+      render();
+      closeExportModal();
+      showToast('Loaded saved pattern project');
+    } catch (err) {
+      showToast('Invalid .knitforge.json file');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function triggerDownload(url, filename) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+// ============================================================================
+// 13. GROUNDED TERMS OF USE, PRIVACY POLICY & POD SPECS
+// ============================================================================
+function openLegalModal(topic) {
+  const modal = document.getElementById('legalModal');
+  const title = document.getElementById('legalModalTitle');
+  const body = document.getElementById('legalModalBody');
+
+  if (topic === 'terms') {
+    title.textContent = 'Terms of Use';
+    body.innerHTML = `
+      <p><strong>1. Artwork Ownership:</strong> All stitch matrices, Fair Isle bands, and exported PNG files created in KnitForge belong exclusively to you. You may use exported files for personal knitwear or commercial print-on-demand apparel.</p>
+      <p><strong>2. Third-Party Fulfillment:</strong> KnitForge produces print-ready artwork files (3600×2700 px PNG). Garment manufacturing, sizing, and shipping are governed by the terms of your selected fulfillment provider (Printful, Printify, Gooten, or Canva Print).</p>
+      <p><strong>3. User-Supplied Media:</strong> You confirm that any photographs or graphics imported into the studio do not infringe third-party copyrights or trademarks.</p>
+    `;
+  } else if (topic === 'privacy') {
+    title.textContent = 'Privacy Policy';
+    body.innerHTML = `
+      <p><strong>1. 100% Client-Side HTML5 Canvas Processing:</strong> KnitForge operates entirely inside your local web browser. Uploaded photographs, logos, and sweater designs are never transmitted to, stored on, or analyzed by any remote server.</p>
+      <p><strong>2. Local Session Memory:</strong> Undo history and active patterns reside strictly in browser memory during your session. Use <em>Save JSON</em> in the Export drawer to save an editable pattern file directly to your computer.</p>
+      <p><strong>3. Zero Tracking or Cookies:</strong> This static application sets no tracking cookies and runs natively on GitHub Pages without external backend dependencies.</p>
+    `;
+  } else {
+    title.textContent = 'Canva & Print-on-Demand Print Specifications';
+    body.innerHTML = `
+      <p><strong>Resolution &amp; Aspect Ratio:</strong> KnitForge exports flat textile masters at <strong>3600 × 2700 pixels</strong> (300 DPI equivalent at 12 × 9 inches; 150 DPI across a 24 × 18 inch all-over-print sweatshirt panel).</p>
+      <p><strong>All-Over-Print Sweatshirts (Printful / Printify):</strong> Download the <em>Full-Bleed PNG</em> so the knitted base color and Fair Isle stripes extend through the garment trim bleed lines. Apply to Front, Back, and Sleeve templates.</p>
+      <p><strong>Canva Print &amp; DTG Chest Prints:</strong> Download the <em>Transparent Alpha PNG</em>, upload it in Canva under <em>Uploads</em>, place it onto a crewneck sweatshirt product template, and order directly.</p>
+    `;
+  }
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeLegalModal() {
+  const modal = document.getElementById('legalModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+// ============================================================================
+// 14. INSPECTOR TAB & STATUS HELPERS
+// ============================================================================
+function switchLeftTab(tabName) {
+  ['knit', 'stamps', 'text', 'upload'].forEach(t => {
+    const btn = document.getElementById('tab-' + t);
+    const panel = document.getElementById('panel-' + t);
+    if (t === tabName) {
+      btn.className = 'nav-tab nav-tab-active py-2.5 px-1 text-[11px] uppercase tracking-wider flex flex-col items-center gap-1 border-r border-[#C5D3E0] cursor-pointer';
+      panel.classList.remove('hidden');
+    } else {
+      btn.className = 'nav-tab py-2.5 px-1 text-[11px] uppercase tracking-wider flex flex-col items-center gap-1 border-r border-[#C5D3E0] cursor-pointer';
+      panel.classList.add('hidden');
+    }
+  });
+}
+
+// Keyboard shortcuts advertised in the UI: Undo (Ctrl+Z), Redo (Ctrl+Y), Cancel Stamp [ESC]
+function handleKeyDown(e) {
+  const t = e.target;
+  const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+
+  if (e.key === 'Escape') {
+    if (state.tool === 'stamp') cancelStampMode();
+    closeExportModal();
+    closeLegalModal();
+    return;
+  }
+  if (typing) return; // let text fields keep their own undo
+
+  const mod = e.ctrlKey || e.metaKey;
+  if (!mod) return;
+  const key = e.key.toLowerCase();
+  if (key === 'z' && !e.shiftKey) {
+    e.preventDefault();
+    undoAction();
+  } else if (key === 'y' || (key === 'z' && e.shiftKey)) {
+    e.preventDefault();
+    redoAction();
+  }
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const toast = document.getElementById('toastMsg');
+  document.getElementById('toastText').textContent = msg;
+  toast.classList.remove('opacity-0');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2500);
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+window.onload = () => {
+  init();
+};
+</script>
+</body>
+</html>
