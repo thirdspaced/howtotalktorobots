@@ -1,0 +1,23 @@
+:root { color-scheme: light; font: 16px/1.5 "Inter", system-ui, sans-serif; color: #19372e; background: #f8f9f3; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(720px, 100%); padding: 32px 24px; margin: auto; }
+header { display: flex; align-items: center; gap: 10px; font-weight: 650; }
+h1 { margin: 36px 0 4px; font: 600 clamp(32px, 6vw, 46px)/1.15 Georgia, serif; letter-spacing: -.035em; }
+h2 { font-size: 16px; margin-bottom: 6px; }
+p { margin: 8px 0 18px; color: #415b4c; }
+.choose { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 13px; padding: 22px 0; border-block: 1px solid #ccd7ca; }
+.choose label, button { display: inline-block; font: inherit; font-weight: 600; background: #1d493b; color: white; border: 1px solid #1d493b; border-radius: 6px; padding: 8px 16px; cursor: pointer; }
+.choose input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.choose:focus-within label, button:focus-visible, textarea:focus-visible { outline: 2px solid #08755c; outline-offset: 3px; }
+.choose:has(input:disabled) label, button:disabled { opacity: .55; cursor: wait; }
+#filename, #status { overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.secondary { background: transparent; color: #1d493b; }
+#preview { width: 100%; min-height: 42vh; resize: vertical; padding: 15px; border: 1px solid #b9caba; border-radius: 6px; background: white; color: #273a30; font: 14px/1.6 "IBM Plex Mono", ui-monospace, monospace; }
+.error { color: #95382d; }
+dialog { width: min(360px, 90vw); border: 1px solid #bbcbbc; border-radius: 10px; color: inherit; padding: 22px; }
+dialog::backdrop { background: #162e2360; }
+dialog label { font-weight: 600; }
+dialog input { display: block; width: 100%; padding: 8px; margin: 8px 0 16px; font: inherit; }
+[hidden] { display: none !important; }

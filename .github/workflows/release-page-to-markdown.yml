@@ -1,0 +1,40 @@
+name: Release Page to Markdown 1.1.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/page-to-markdown/**'
+      - '.github/workflows/release-page-to-markdown.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release-page-to-markdown-1.1.0
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build verified extension
+        run: python3 tools/page-to-markdown/package.py
+      - name: Publish versioned download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag=page-to-markdown-v1.1.0
+          file=Page-to-Markdown-v1.1.0.zip
+          if gh release view "$tag" >/dev/null 2>&1; then
+            mkdir existing
+            gh release download "$tag" --pattern "$file" --dir existing
+            python3 - "$file" "existing/$file" <<'PY'
+          import sys
+          from zipfile import ZipFile
+          with ZipFile(sys.argv[1]) as a, ZipFile(sys.argv[2]) as b:
+              if set(a.namelist()) != set(b.namelist()) or any(a.read(k) != b.read(k) for k in a.namelist()):
+                  raise SystemExit("Existing release differs; publish a new version.")
+          PY
+          else
+            gh release create "$tag" "$file" --target "$GITHUB_SHA" --title "Page to Markdown v1.1.0" --notes "Save webpages and PDFs as Markdown in desktop Chrome. Includes local English OCR. Download and extract the ZIP, then load its folder as an unpacked extension."
+          fi

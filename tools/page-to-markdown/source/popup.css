@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light;
+  font: 14px/1.45 "Inter", system-ui, sans-serif;
+  color: #19372e;
+  background: #f8f9f3;
+}
+* { box-sizing: border-box; }
+body { width: 328px; margin: 0; }
+main { padding: 19px 20px 20px; }
+header { display: flex; align-items: center; gap: 9px; }
+h1 { margin: 0; font-size: 16px; letter-spacing: -.03em; font-weight: 665; }
+.page {
+  margin: 18px 0 15px;
+  padding: 13px 0;
+  border-block: 1px solid #ced9cc;
+}
+#site {
+  font: 11px/1.45 "IBM Plex Mono", ui-monospace, monospace;
+  color: #496556;
+  overflow-wrap: anywhere;
+}
+#site:empty { display: none; }
+#title {
+  margin-top: 2px;
+  font: 600 20px/1.22 "Source Serif 4", Georgia, serif;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: #375444; }
+.options { display: flex; gap: 3px; padding: 3px; border-radius: 7px; background: #e6ece1; }
+label { position: relative; flex: 1; cursor: pointer; }
+label span {
+  display: block; text-align: center; padding: 7px 4px;
+  border: 1px solid transparent; border-radius: 5px;
+  font-size: 13px; font-weight: 550;
+}
+label input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+label input:checked + span { background: #fff; border-color: #c1cebf; }
+button {
+  margin-top: 13px; width: 100%; padding: 10px 12px; display: flex;
+  justify-content: center; align-items: center; gap: 8px; border: 0;
+  border-radius: 6px; background: #1d493b; color: #fff;
+  font: inherit; font-weight: 650; cursor: pointer;
+}
+button:hover:enabled { background: #10392e; }
+button:disabled { opacity: .56; cursor: default; }
+.download-icon { font-size: 19px; line-height: 1; }
+button:focus-visible, input:focus-visible + span { outline: 2px solid #08755c; outline-offset: 2px; }
+#status { margin: 9px 0 0; font-size: 12px; color: #385747; }
+#status:empty { margin: 0; }
+#status.error { color: #8e3229; }
+
+#status { overflow-wrap: anywhere; }
+#reveal { background: transparent; color: #1d493b; border: 1px solid #b7c7bb; }
+#reveal[hidden] { display: none; }
+
+.pdf-link { display: flex; justify-content: space-between; align-items: center; padding: 13px 0 0; margin-top: 15px; border-top: 1px solid #ced9cc; color: #1d493b; font-weight: 620; text-underline-offset: 3px; }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF to Markdown</title>
+  <link rel="stylesheet" href="pdf.css">
+  <script type="module" src="pdf.js"></script>
+</head>
+<body>
+  <main>
+    <header><img src="icons/48.png" width="30" height="30" alt="">Page to Markdown</header>
+    <h1>PDF to Markdown</h1>
+    <p>Choose a PDF from your device. Scanned pages use English text recognition.</p>
+    <section class="choose">
+      <label for="file">Choose PDF</label>
+      <input id="file" type="file" accept=".pdf,application/pdf">
+      <span id="filename" dir="auto"></span>
+    </section>
+    <p id="progress" role="status" aria-live="polite"></p>
+    <section id="result" hidden>
+      <div class="actions">
+        <button id="save" type="button">Download .md</button>
+        <button id="reveal" class="secondary" type="button" hidden>Show in folder</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <h2><label for="preview">Markdown preview</label></h2>
+      <textarea id="preview" readonly spellcheck="false" dir="auto"></textarea>
+    </section>
+  </main>
+  <dialog id="locked" aria-labelledby="password-label">
+    <form method="dialog">
+      <label id="password-label" for="password">Enter the PDF password</label>
+      <input id="password" type="password" autocomplete="off" autofocus>
+      <div class="actions"><button value="unlock">Unlock</button><button class="secondary" value="cancel">Cancel</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
