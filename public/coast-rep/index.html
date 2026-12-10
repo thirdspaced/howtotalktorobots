@@ -2,10 +2,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#191b25;color:#faf4e7;font:16px system-ui}main{max-width:1000px;margin:auto;padding:24px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-weight:900;letter-spacing:2px}small,label{font:13px monospace;letter-spacing:1px}header b{color:#ff8f85}figure{position:relative;isolation:isolate;overflow:hidden;margin:22px 0 0;background:linear-gradient(165deg,#796591,#fe8997 60%,#ffbc79);color:#241e38;padding:34px;border-radius:16px 16px 0 0}figure:before{content:'';position:absolute;right:7%;top:6%;width:180px;height:180px;border-radius:50%;background:repeating-linear-gradient(#ffe899 0 13px,transparent 14px 17px);z-index:-1}figure:after{content:'';position:absolute;inset:54% 0 0 40%;background:#594267;clip-path:polygon(0 100%,30% 48%,42% 66%,58% 11%,67% 40%,78% 22%,100% 55%,100% 100%);z-index:-1}h1{font:italic 1000 clamp(42px,8vw,86px)/.88 system-ui;letter-spacing:-.075em;margin:12px 0}nav{justify-content:flex-start;background:#302c3b;padding:10px;border-radius:0 0 14px 14px}button,input,select{font:inherit;border-radius:8px;padding:11px;border:1px solid #696577}button{cursor:pointer;font-weight:750;background:#343340;color:white}button[aria-pressed=true],.primary{background:#cafa91;color:#202619;border-color:#cafa91}section,article{background:#252631;padding:20px;border-radius:14px}h2{margin:0 0 18px;font-size:24px}#stats,.grid{display:grid;gap:12px;margin:16px 0}#stats{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr 1fr}article strong{display:block;font-size:32px}progress{width:100%;accent-color:var(--c);height:7px}label{display:grid;gap:6px;margin:12px 0}input,select{background:#191b25;color:white;width:100%}.primary{width:100%;margin-top:8px}p{line-height:1.5;color:#cecbd5}#clock{font:bold 44px monospace}li{padding:10px 0;border-bottom:1px solid #464450}ul{padding:0;list-style:none}#msg{color:#cafa91}button:disabled{opacity:.5} [hidden]{display:none!important}@media(max-width:650px){main{padding:14px}.grid{grid-template-columns:1fr}article{padding:12px}figure{padding:24px}figure:before{width:120px;height:120px}nav button{flex:1;font-size:14px}}
 #stats{grid-template-columns:1fr;background:#252631;padding:16px;border-radius:14px;gap:10px}#stats article{display:grid;grid-template-columns:90px 1fr 64px;align-items:center;padding:0;gap:10px}#stats strong{font:16px monospace;text-align:right;color:var(--c)}#stats progress{height:15px;appearance:none;background:#15151e;border:0;border-radius:5px;overflow:hidden}progress::-webkit-progress-bar{background:#15151e}progress::-webkit-progress-value{background:var(--c)}progress::-moz-progress-bar{background:var(--c)}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:min(92vw,440px);background:#352c42;border:1px solid #c9a4d1;border-left:5px solid #efacc8;padding:18px 50px 18px 18px;border-radius:14px;box-shadow:0 10px 48px #0009;z-index:5}#toast button{position:absolute;right:7px;top:7px}#toast span{display:block;margin-top:6px}
-.habit{grid-column:2/-1;color:#cecbd5;font-size:13px}#stats article{grid-template-columns:80px 1fr auto}</style><main><header><span><b>≋</b> COAST REP</span><small>TRAINING CLUB</small></header><figure><small>PLAYER DASHBOARD</small><h1>Coastal<br>conditioning.</h1></figure><nav aria-label="Dashboard"><button data-view="work">Training</button><button data-view="food">Nutrition</button><button data-view="history">Logbook</button></nav><h2 style="margin:22px 0 0">Training stats</h2><p>Every three distinct activity days permanently raise the matching game stat’s maximum by 10. Workouts and food logs both count toward Focus.</p><div id="stats"></div>
-<div id="work" class="grid"><section><h2>Workout timer</h2><label>Activity<select id="activity"><option>Strength</option><option>Cardio</option><option>Mobility</option></select></label><label>Session length · minutes<input id="minutes" type="number" min="1" max="600" value="20"></label><div id="clock">20:00</div><p id="cue">Keep this tab open for the finish buzz.</p><button id="start" class="primary">Start workout</button><button id="cancel" hidden>Cancel timer</button></section><section><h2>Log a workout</h2><form id="quick"><label>Completed activity<select name="type"><option>Strength</option><option>Cardio</option><option>Mobility</option></select></label><label>Minutes completed<input name="mins" required type="number" min="1" max="600" value="20"></label><p id="reward"></p><button class="primary">Save workout</button></form></section></div>
+.habit{grid-column:2/-1;color:#cecbd5;font-size:13px}#stats article{grid-template-columns:80px 1fr auto}nav{flex-wrap:wrap}textarea{background:#191b25;color:white;font:inherit;border-radius:8px;padding:12px;min-height:74px}.quest{border-top:1px solid #565364;padding:12px 0}.quest h3,.quest p{margin:5px 0}.quest button{margin:5px 5px 0 0}#stops{border-left:3px dashed #74dcc3;list-style:none;padding-left:14px}</style><main><header><span><b>≋</b> COAST REP</span><small>TRAINING CLUB</small></header><figure><small>PLAYER DASHBOARD</small><h1>Side quest<br>dispatch.</h1></figure><nav aria-label="Dashboard"><button data-view="missions">Missions</button><button data-view="work">Training</button><button data-view="food">Nutrition</button><button data-view="history">Logbook</button></nav><h2 style="margin:22px 0 0">Training stats</h2><p>Every three distinct activity days permanently raise the matching game stat’s maximum by 10. Workouts and food logs both count toward Focus.</p><div id="stats"></div>
+<section id="missions"><div class="grid"><div><h2>Mission dispatch</h2><label>Start with a brief<select id="preset"><option>Custom mission</option><option>Coffee Run</option><option>Desk Break</option><option>Garage Session</option><option>Supply Run</option></select></label><form id="brief"><label>Mission title<input name="title" required maxlength="80" placeholder="Coffee Run"></label><label>Objective<textarea name="objective" required maxlength="300" placeholder="Walk to your favorite coffee spot."></textarea></label><label>Activity<select name="kind"><option>Cardio</option><option>Strength</option><option>Mobility</option><option>Everyday task</option></select></label><label>Minutes<input type="number" name="duration" value="10" min="1" max="600" required></label><button class="primary">Add mission to board</button></form></div><div><h2>Your mission board</h2><div id="board"></div><h3>Coastal route</h3><p id="route"></p><ol id="stops"></ol></div></div></section><div id="work" class="grid"><section><h2>Workout timer</h2><label>Activity<select id="activity"><option>Strength</option><option>Cardio</option><option>Mobility</option></select></label><label>Session length · minutes<input id="minutes" type="number" min="1" max="600" value="20"></label><div id="clock">20:00</div><p id="cue">Keep this tab open for the finish buzz.</p><button id="start" class="primary">Start workout</button><button id="cancel" hidden>Cancel timer</button></section><section><h2>Log a workout</h2><form id="quick"><label>Completed activity<select name="type"><option>Strength</option><option>Cardio</option><option>Mobility</option></select></label><label>Minutes completed<input name="mins" required type="number" min="1" max="600" value="20"></label><p id="reward"></p><button class="primary">Save workout</button></form></section></div>
 <div id="food" class="grid" hidden><section><h2>Food lookup</h2><form id="lookup"><label>Packaged food barcode<input name="code" inputmode="numeric" required pattern="[0-9]{8,14}" placeholder="8–14 digits"></label><button>Look up food</button></form><p id="result" role="status"></p><small>Data from <a style="color:inherit" href="https://world.openfoodfacts.org/">Open Food Facts</a> · ODbL</small></section><section><h2>Food diary</h2><strong id="daily"></strong><form id="meal"><label>Food name<input name="name" required maxlength="100"></label><label>Calories per 100 g<input name="energy" required type="number" min="0" max="1000" step="any"></label><label>Portion · grams<input name="grams" required type="number" min=".1" step="any" value="100"></label><button class="primary">Log food</button></form></section></div>
-<section id="history" hidden><h2>Logbook</h2><details><summary>Back up or restore logbook</summary><p>Download a copy of your workouts and meals. Restore it here on any device to merge saved entries.</p><button id="backup">Download backup</button><label>Restore backup file<input type="file" id="restore" accept=".json,application/json"></label></details><ul id="entries"></ul></section><p id="msg" role="status"></p><aside id="toast" role="status" hidden><strong id="toastTitle"></strong><span id="toastBody"></span><button id="dismiss" aria-label="Dismiss notification">×</button></aside></main><script>
+<section id="history" hidden><h2>Logbook</h2><p><a style="color:#cafa91" href="./index.html" download="coast-rep.html">Download standalone app</a> · Open the HTML offline or serve it on localhost. Back up your logbook to move progress.</p><details><summary>Back up or restore logbook</summary><p>Download a copy of your workouts and meals. Restore it here on any device to merge saved entries.</p><button id="backup">Download backup</button><label>Restore backup file<input type="file" id="restore" accept=".json,application/json"></label></details><ul id="entries"></ul></section><p id="msg" role="status"></p><aside id="toast" role="status" hidden><strong id="toastTitle"></strong><span id="toastBody"></span><button id="dismiss" aria-label="Dismiss notification">×</button></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), key='coastrep:';
 const names=['Health','Stamina','Strength','Focus'], colors=['#efacc8','#74dcc3','#ffbc79','#bd9aef'];
@@ -45,14 +45,14 @@ $('stats').innerHTML=names.map((name,i)=>{
 $('daily').textContent=kcal+' kcal logged today'}
 const quick=$('quick');function preview(){const m=+quick.elements.mins.value;return gains(quick.elements.type.value,m).map((v,i)=>'+'+v+' '+names[i]).filter(s=>!s.startsWith('+0')).join(' · ')}
 quick.oninput=()=>$('reward').textContent=quick.checkValidity()?preview():'';quick.oninput();
-function workout(name,min,id){const boosts=save({type:'work',name,min},id);buzz();popup(name+' workout saved',gains(name,min).map((v,i)=>v?'+'+v+' '+names[i]:'').filter(Boolean).concat(boosts).join(' · '))}
+function workout(name,min,id,mission){const boosts=save({type:'work',name,min,...(mission?{mission}: {})},id);buzz();popup(name+' workout saved',gains(name,min).map((v,i)=>v?'+'+v+' '+names[i]:'').filter(Boolean).concat(boosts).join(' · '));return boosts}
 quick.onsubmit=e=>{e.preventDefault();workout(quick.elements.type.value,+quick.elements.mins.value)};
 const timerKey=key+'timer';let signaled='';
 function timer(){return JSON.parse(localStorage.getItem(timerKey))}
 function tick(){const t=timer();let secs=t?Math.max(0,Math.ceil((t.end-Date.now())/1000)):Math.max(0,Number($('minutes').value)*60);
 if(t){$('activity').value=t.name;$('minutes').value=t.min;if(!secs&&signaled!==t.id){signaled=t.id;buzz()}}
 $('clock').textContent=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');$('cancel').hidden=!t;$('activity').disabled=$('minutes').disabled=!!t;$('start').disabled=!!t&&secs>0;$('start').textContent=t?(secs?'Workout in progress':'Claim workout points'):'Start workout';$('cue').textContent=t?(secs?'Session active · '+t.name:'Session complete. Save your workout below.'):'Keep this tab open for the finish buzz.'}
-$('start').onclick=()=>{const t=timer();if(t){if(Date.now()<t.end)return;workout(t.name,t.min,t.id);localStorage.removeItem(timerKey)}else{const min=+$('minutes').value;if(!min||!$('minutes').reportValidity())return;localStorage.setItem(timerKey,JSON.stringify({id:crypto.randomUUID(),end:Date.now()+min*60000,min,name:$('activity').value}));buzz()}tick()};
+$('start').onclick=()=>{const t=timer();if(t){if(Date.now()<t.end)return;if(t.quest)finishQuest(t.quest);else workout(t.name,t.min,t.id);localStorage.removeItem(timerKey)}else{const min=+$('minutes').value;if(!min||!$('minutes').reportValidity())return;localStorage.setItem(timerKey,JSON.stringify({id:crypto.randomUUID(),end:Date.now()+min*60000,min,name:$('activity').value}));buzz()}tick()};
 $('cancel').onclick=()=>{localStorage.removeItem(timerKey);tick()};setInterval(tick,500);
 $('lookup').onsubmit=async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('button');btn.disabled=true;$('result').textContent='Looking up barcode…';try{const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+f.elements.code.value+'.json?fields=product_name,nutriments',{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();const {product}=await r.json(),cal=product?.nutriments?.['energy-kcal_100g'];if(cal==null||cal===''||!Number.isFinite(+cal))throw Error();const m=$('meal').elements;m.name.value=product.product_name||'Packaged food';m.energy.value=cal;$('result').textContent='Found '+m.name.value+'. Check the portion and log it.'}catch{$('result').textContent='Lookup unavailable or calories missing. Enter the label values in the food diary.'}finally{btn.disabled=false}};
 $('meal').onsubmit=e=>{e.preventDefault();const f=e.target.elements;const boosts=save({type:'food',name:f.name.value,grams:+f.grams.value,kcal:Math.round(+f.grams.value*Number(f.energy.value)/100)});popup('Meal logged',f.name.value+' · '+Math.round(+f.grams.value*Number(f.energy.value)/100)+' kcal · +1 Focus'+(boosts.length?' · '+boosts.join(' · '):''));e.target.reset()};
@@ -70,7 +70,7 @@ $('dismiss').onclick=()=>{$('toast').hidden=true};
 const prefix=key+'log:';
 $('backup').onclick=()=>{
  const entries=Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>({id:k.slice(prefix.length),row:JSON.parse(localStorage[k])}));
- const blob=new Blob([JSON.stringify({format:'coast-rep-logbook',version:1,entries})],{type:'application/json'});
+ const blob=new Blob([JSON.stringify({format:'coast-rep-logbook',version:1,entries,missions:allQuests()})],{type:'application/json'});
  const url=URL.createObjectURL(blob),link=document.createElement('a');
  link.href=url;link.download='coast-rep-'+new Date().toISOString().slice(0,10)+'.json';link.click();
  setTimeout(()=>URL.revokeObjectURL(url),60000);
@@ -87,14 +87,67 @@ $('restore').onchange=async e=>{
  try{
   const data=JSON.parse(await file.text());
   if(data.format!=='coast-rep-logbook'||data.version!==1||!Array.isArray(data.entries)||!data.entries.every(validEntry))throw Error('Choose a valid Coast Rep backup.');
+  const imported=data.missions??[];if(!Array.isArray(imported)||!imported.every(validQuest))throw Error();
   let count=0;
   for(const {id,row} of data.entries){
    if(localStorage.getItem(prefix+id)!==null)continue;
    localStorage.setItem(prefix+id,JSON.stringify(row));count++;
   }
+  for(const q of imported){if(!getQuest(q.id))putQuest(q)}drawBoard();
   $('msg').textContent='Restored '+count+' new entries. Existing entries were kept.';
  }catch(error){$('msg').textContent=error.name==='QuotaExceededError'?'Storage is full. Free space and retry to finish restoring.':'Choose a valid Coast Rep backup.'}
  finally{e.target.value='';render()}
 };
 
+
+const questKey=key+'quest:';
+const activities=['Cardio','Strength','Mobility','Everyday task'];
+const presets={
+ 'Coffee Run':['Walk to your favorite coffee spot.','Cardio',10],
+ 'Desk Break':['Step away from your desk for a stretch.','Mobility',5],
+ 'Garage Session':['Complete a strength session of your choice.','Strength',15],
+ 'Supply Run':['Pick up one item on your errand list.','Everyday task',10]
+};
+function validQuest(q){return !!q&&typeof q.id==='string'&&/^[a-f0-9-]{36}$/i.test(q.id)&&activities.includes(q.kind)&&typeof q.title==='string'&&q.title.trim().length>0&&q.title.length<=80&&typeof q.objective==='string'&&q.objective.length<=300&&Number.isInteger(q.duration)&&q.duration>=1&&q.duration<=600&&['ready','done','passed'].includes(q.state)}
+function getQuest(id){return JSON.parse(localStorage.getItem(questKey+id))}
+function putQuest(q){localStorage.setItem(questKey+q.id,JSON.stringify(q))}
+function allQuests(){return Object.keys(localStorage).filter(k=>k.startsWith(questKey)).map(k=>JSON.parse(localStorage[k])).filter(validQuest).sort((a,b)=>(b.created||0)-(a.created||0))}
+const fields=$('brief').elements;
+$('preset').onchange=e=>{const [objective,kind,duration]=presets[e.target.value]||['','Cardio',10];fields.title.value=objective?e.target.value:'';fields.objective.value=objective;fields.kind.value=kind;fields.duration.value=duration};
+$('brief').onsubmit=e=>{e.preventDefault();const q={id:crypto.randomUUID(),title:fields.title.value.trim(),objective:fields.objective.value.trim(),kind:fields.kind.value,duration:+fields.duration.value,state:'ready',created:Date.now()};if(!validQuest(q))return;putQuest(q);drawBoard();e.target.reset();$('preset').selectedIndex=0;popup('Mission ready','Play solo or send the brief to a friend.')};
+function details(q){return {id:q.id,title:q.title,objective:q.objective,kind:q.kind,duration:q.duration}}
+async function shareText(title,text,url){
+ try{if(navigator.share){await navigator.share({title,text,...(url?{url}:{})});return}
+ await navigator.clipboard.writeText([text,url].filter(Boolean).join('\n'));popup('Copied','Paste it into a message.')}
+ catch(e){if(e.name!=='AbortError')prompt('Copy to share', [text,url].filter(Boolean).join('\n'))}
+}
+function shareQuest(q){const url=new URL('https://www.talktorobots.org/coast-rep/');url.hash=new URLSearchParams({mission:JSON.stringify(details(q))});return shareText(q.title,'Your Coast Rep mission: '+q.title,url.href)}
+function receiveQuest(){const raw=new URLSearchParams(location.hash.slice(1)).get('mission');if(!raw)return;
+ try{const q={...details(JSON.parse(raw)),state:'ready',created:Date.now()};if(!validQuest(q))throw Error();if(!getQuest(q.id))putQuest(q);document.querySelector('[data-view="missions"]').click();drawBoard();popup('Incoming mission',q.title)}
+ catch{popup('Invalid mission','Ask the sender for a new link.')}
+}
+function finishQuest(id){const q=getQuest(id);if(!q||q.state!=='ready')return;
+ const timed=q.kind!=='Everyday task';let boosts=[];
+ if(timed&&!localStorage.getItem(prefix+q.id))boosts=workout(q.kind,q.duration,q.id,q.title);
+ const points=timed?gains(q.kind,q.duration).flatMap((v,i)=>v?['+'+v+' '+names[i]]:[]):[];
+ q.receipt=[q.title+' complete',q.kind,timed?q.duration+' min':'Objective checked off',...points,...boosts].join(' · ');q.state='done';putQuest(q);drawBoard();document.querySelector('[data-view="missions"]').click();popup('Mission complete',q.receipt)}
+function acceptQuest(q){const current=timer();if(current&&current.quest!==q.id){popup('Timer in use','Finish or cancel your active session in Training.');return}
+ if(!current){localStorage.setItem(timerKey,JSON.stringify({id:q.id,quest:q.id,name:q.kind,min:q.duration,end:Date.now()+q.duration*60000}));buzz()}
+ document.querySelector('[data-view="work"]').click();tick()}
+function drawBoard(){const board=$('board'),quests=allQuests();board.replaceChildren();if(!quests.length)board.textContent='Choose a preset or write your first mission.';
+ for(const q of quests){const card=document.createElement('div');card.className='quest';
+ function line(tag,str){const el=document.createElement(tag);el.textContent=str;card.append(el)}
+ function action(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;card.append(b)}
+ line('small',q.state==='done'?'COMPLETED':q.state==='passed'?'PASSED':q.kind+' · '+q.duration+' min');line('h3',q.title);line('p',q.objective);
+ if(q.state==='done'){line('p',q.receipt||'Mission complete');action('Share completion',()=>shareText(q.title,q.receipt||q.title+' complete'))}
+ if(q.state==='ready'){action(q.kind==='Everyday task'?'Mark completed':timer()?.quest===q.id?'View timer':'Accept & start',()=>q.kind==='Everyday task'?finishQuest(q.id):acceptQuest(q));action('Send mission',()=>shareQuest(q));action('Pass',()=>{if(timer()?.quest===q.id)localStorage.removeItem(timerKey);q.state='passed';putQuest(q);drawBoard();tick()})}
+ if(q.state==='passed')action('Return to board',()=>{q.state='ready';putQuest(q);drawBoard()});board.append(card)}
+ const days=milestones(rows())[3].days,stage=days%3;$('route').textContent=days+' activity days · '+(3-stage)+' to the next Focus boost';$('stops').replaceChildren();
+ ['Boardwalk','Pier','Lighthouse · +10 max Focus'].forEach((name,i)=>{const li=document.createElement('li');li.textContent=(i<stage?'● ':'○ ')+name;$('stops').append(li)})}
+document.querySelector('[data-view="missions"]').addEventListener('click',drawBoard);
+window.addEventListener('storage',drawBoard);window.addEventListener('hashchange',receiveQuest);drawBoard();receiveQuest();
+if(location.protocol!=='file:'&&location.pathname.startsWith('/coast-rep/')){
+const manifest=document.createElement('link');manifest.rel='manifest';manifest.href='./manifest.webmanifest';document.head.append(manifest);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
 </script></html>
